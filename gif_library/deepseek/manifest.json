@@ -1,0 +1,4650 @@
+{
+ "build_in_place": {
+  "zh": "原地建造",
+  "gif": "原地建造.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "build_in_place_pre",
+   "build_in_place_pst",
+   "build_in_place_loop"
+  ],
+  "prompt": "再生成一个角色在原地蹲下施工建造、双手敲敲打打的 GIF，不要锤子和任何工具道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面",
+  "pack": "extra1"
+ },
+ "pickup": {
+  "zh": "拾取东西",
+  "gif": "拾取东西.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "pickup_pre",
+   "pickup_pst",
+   "ladder_pickup_pre",
+   "ladder_pickup_pst"
+  ],
+  "prompt": "再生成一个角色弯腰伸出双手，做出从地上捡起东西再收回去的动作的 GIF，手里不要拿任何东西，不要出现物品和工具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "place": {
+  "zh": "放置东西",
+  "gif": "放置东西.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "place_pre",
+   "place_pst",
+   "ladder_place_pre",
+   "ladder_place_pst"
+  ],
+  "prompt": "再生成一个角色蹲下，双手做出把东西轻轻放到地上再收回的动作的 GIF，手里不要拿任何东西，不要出现物品和工具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "dig_fwd": {
+  "zh": "向前挖掘",
+  "gif": "向前挖掘.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "dig_fwd_pre",
+   "dig_fwd_pst",
+   "dig_fwd_loop",
+   "ladder_dig_pre",
+   "ladder_dig_pst",
+   "ladder_dig_loop"
+  ],
+  "prompt": "再生成一个角色面向正前方，双手空手在身前反复向下挖掘的 GIF，不要出现任何工具、土块和场景道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面",
+  "mirror_frames": true
+ },
+ "dig_up": {
+  "zh": "向上挖掘",
+  "gif": "向上挖掘.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "dig_up_pre",
+   "dig_up_pst",
+   "dig_up_loop",
+   "ladder_dig_up_pre",
+   "ladder_dig_up_pst",
+   "ladder_dig_up_loop"
+  ],
+  "prompt": "再生成一个角色抬头，双手空手举过头顶向上反复挖掘的 GIF，不要出现任何工具、土块和场景道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "dig_dn": {
+  "zh": "向下挖掘",
+  "gif": "向下挖掘.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "dig_dn_pre",
+   "dig_dn_pst",
+   "dig_dn_loop",
+   "dig_diag_dn_pre",
+   "dig_diag_dn_pst",
+   "dig_diag_dn_loop",
+   "ladder_dig_dn_pre",
+   "ladder_dig_dn_pst",
+   "ladder_dig_dn_loop",
+   "ladder_dig_diag_dn_pre",
+   "ladder_dig_diag_dn_pst",
+   "ladder_dig_loop_diag_dn"
+  ],
+  "flip_clips": [
+   "dig_diag_dn_pre",
+   "dig_diag_dn_pst",
+   "dig_diag_dn_loop",
+   "ladder_dig_diag_dn_pre",
+   "ladder_dig_diag_dn_pst",
+   "ladder_dig_loop_diag_dn"
+  ],
+  "prompt": "再生成一个角色低头，双手空手在脚边向下反复挖掘的 GIF，不要出现任何工具、土块和场景道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "dig_diag_up": {
+  "zh": "斜向上挖掘",
+  "gif": "斜向上挖掘.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "dig_diag_up_pre",
+   "dig_diag_up_pst",
+   "dig_diag_up_loop",
+   "ladder_dig_diag_up_pre",
+   "ladder_dig_diag_up_pst",
+   "ladder_dig_loop_diag_up"
+  ],
+  "prompt": "再生成一个角色半侧身，双手空手向斜上方反复挖掘的 GIF，不要出现任何工具、土块和场景道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "eat": {
+  "zh": "吃饭",
+  "gif": "吃饭.gif",
+  "src_anim": "anim_eat_floor_anim.bytes",
+  "vanilla": "anim_eat_floor_kanim",
+  "applies_to": [
+   "anim_eat_floor_anim",
+   "anim_eat_table_anim",
+   "anim_eat_table_l_anim",
+   "anim_eat_table_r_anim"
+  ],
+  "clips": [
+   "working_pre",
+   "working_pst",
+   "hat_pre",
+   "hat_pst",
+   "salt_pre",
+   "salt_pst",
+   "salt_hat_pre",
+   "salt_hat_pst"
+  ],
+  "clip_ranges": {
+   "working_pre": [
+    0,
+    6
+   ],
+   "working_pst": [
+    24,
+    30
+   ],
+   "hat_pre": [
+    0,
+    6
+   ],
+   "hat_pst": [
+    24,
+    30
+   ],
+   "salt_pre": [
+    0,
+    6
+   ],
+   "salt_pst": [
+    24,
+    30
+   ],
+   "salt_hat_pre": [
+    0,
+    6
+   ],
+   "salt_hat_pst": [
+    24,
+    30
+   ]
+  },
+  "pin_floor": true,
+  "prompt": "再生成一个角色从站着到坐地上,然后从背后掏出一碗白米饭开始吃,吃完后再站起来的GIF.人物在画面中心，不移动。背景透明，不要移动镜头，确保人物不超出画面",
+  "clip_prefix": "whale_eat_",
+  "prefix_clips": [
+   "working_pre",
+   "working_pst"
+  ]
+ },
+ "eat_loop": {
+  "zh": "坐着吃",
+  "gif": "坐着吃.gif",
+  "src_anim": "anim_eat_table_anim.bytes",
+  "vanilla": "anim_eat_table_kanim",
+  "applies_to": [
+   "anim_eat_floor_anim",
+   "anim_eat_table_anim",
+   "anim_eat_table_l_anim",
+   "anim_eat_table_r_anim"
+  ],
+  "clips": [
+   "working_loop",
+   "salt_loop",
+   "salt_hat_loop",
+   "convo_loop_01",
+   "convo_loop_02",
+   "convo_loop_03",
+   "convo_loop_04"
+  ],
+  "clip_ranges": {
+   "working_loop": [
+    0,
+    30
+   ],
+   "salt_loop": [
+    0,
+    30
+   ],
+   "salt_hat_loop": [
+    0,
+    30
+   ],
+   "convo_loop_01": [
+    0,
+    30
+   ],
+   "convo_loop_02": [
+    0,
+    30
+   ],
+   "convo_loop_03": [
+    0,
+    30
+   ],
+   "convo_loop_04": [
+    0,
+    30
+   ]
+  },
+  "pin_floor": true,
+  "prompt": "很好,那么再生成一张坐着吃的gif吧,因为上张的吃饭过程太短了",
+  "clip_prefix": "whale_eat_",
+  "prefix_clips": [
+   "working_loop"
+  ]
+ },
+ "equip": {
+  "zh": "穿装备",
+  "gif": "穿装备.gif",
+  "src_anim": "anim_equip_clothing_anim.bytes",
+  "vanilla": "anim_equip_clothing_kanim",
+  "pack": "extra1",
+  "clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ],
+  "clip_ranges": {
+   "working_pre": [
+    0,
+    11
+   ],
+   "working_loop": [
+    11,
+    19
+   ],
+   "working_pst": [
+    19,
+    30
+   ]
+  },
+  "prompt": "再生成一个角色穿装备的 GIF：角色先站着，然后弯腰低头双手做出穿上裤子衣服的动作，接着站直并双手高举过头顶做出把装备套上身、整理好的动作，最后放下手站好。不要出现任何工具、衣物实体和场景道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面",
+  "clip_prefix": "whale_equip_",
+  "prefix_clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ]
+ },
+ "loco_walk": {
+  "zh": "移动/走路",
+  "src_anim": "anim_loco_new_anim.bytes",
+  "vanilla": "anim_loco_new_kanim",
+  "build": false,
+  "preview_pack": "skin_whale_base",
+  "clips": [
+   "floor_floor_1_0_pre",
+   "floor_floor_1_0_loop",
+   "floor_floor_1_0_pst"
+  ]
+ },
+ "loco_climb": {
+  "zh": "爬梯",
+  "src_anim": "anim_loco_new_anim.bytes",
+  "vanilla": "anim_loco_new_kanim",
+  "build": false,
+  "preview_pack": "skin_whale_base",
+  "clips": [
+   "ladder_ladder_0_1_pre",
+   "ladder_ladder_0_1_loop",
+   "ladder_ladder_0_1_pst",
+   "ladder_ladder_0_-1_pre",
+   "ladder_ladder_0_-1_loop",
+   "ladder_ladder_0_-1_pst"
+  ]
+ },
+ "loco_jump": {
+  "zh": "翻越/跳跃",
+  "gif": "翻越.gif",
+  "src_anim": "anim_loco_new_anim.bytes",
+  "vanilla": "anim_loco_new_kanim",
+  "pack": "extra3",
+  "fps": 30.0,
+  "root_motion": false,
+  "match_orig_frames": true,
+  "mirror_frames": true,
+  "clips": [
+   "floor_floor_2_0",
+   "floor_floor_2_-1",
+   "climb_down_2_-1",
+   "floor_floor_2_1",
+   "floor_floor_1_-2",
+   "floor_floor_1_-1",
+   "floor_floor_1_2",
+   "floor_floor_1_1",
+   "floor_floor_0_1",
+   "floor_floor_0_-1"
+  ],
+  "prompt": "再生成一个角色翻越障碍的 GIF：角色先站立准备，然后下蹲向前跃起，双手向前撑住并抬起双腿翻过障碍，最后落地站稳。不要出现任何障碍物、工具和场景道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面",
+  "clip_prefix": "whale_jump_",
+  "prefix_clips": [
+   "floor_floor_2_0",
+   "floor_floor_2_-1",
+   "climb_down_2_-1",
+   "floor_floor_2_1",
+   "floor_floor_1_-2",
+   "floor_floor_1_-1",
+   "floor_floor_1_2",
+   "floor_floor_1_1",
+   "floor_floor_0_1",
+   "floor_floor_0_-1"
+  ],
+  "runtime_root_drive": true
+ },
+ "loco_fall": {
+  "zh": "下落落地",
+  "gif": "下落落地.gif",
+  "src_anim": "anim_loco_new_anim.bytes",
+  "vanilla": "anim_loco_new_kanim",
+  "pack": "extra3",
+  "fps": 30.0,
+  "root_motion": true,
+  "match_orig_frames": true,
+  "clips": [
+   "fall_pre",
+   "fall_loop",
+   "fall_pst",
+   "fall_hard_pst"
+  ],
+  "clip_ranges": {
+   "fall_pre": [
+    0,
+    6
+   ],
+   "fall_loop": [
+    0,
+    12
+   ],
+   "fall_pst": [
+    8,
+    30
+   ]
+  },
+  "clip_sequences": {
+   "fall_hard_pst": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29,
+    29
+   ]
+  },
+  "prompt": "再生成一个角色从高处坠落并落地的 GIF：角色先在空中双臂上举、双腿弯曲挣扎下落，然后双脚落地深蹲缓冲，再慢慢站起来恢复站立。不要出现地面、工具和场景道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "loco_ladder": {
+  "zh": "梯子衔接",
+  "gif": "爬梯.gif",
+  "src_anim": "anim_loco_new_anim.bytes",
+  "vanilla": "anim_loco_new_kanim",
+  "pack": "extra3",
+  "fps": 30.0,
+  "root_motion": true,
+  "match_orig_frames": true,
+  "clips": [
+   "floor_ladder_0_0",
+   "ladder_floor_0_0",
+   "floor_ladder_0_1",
+   "ladder_floor_0_-1",
+   "floor_ladder_0_-1",
+   "ladder_floor_0_1"
+  ],
+  "prompt": "复用已有爬梯 GIF（2.gif），按原版 loco 各衔接 clip 的逐帧 snapto_pivot 根位移配合其原始帧数与 30fps 时长播放。"
+ },
+ "tube_launcher": {
+  "zh": "进入运载管道",
+  "gif": "进入运载管道.gif",
+  "src_anim": "anim_interacts_tube_launcher_anim.bytes",
+  "vanilla": "anim_interacts_tube_launcher_kanim",
+  "pack": "extra3",
+  "fps": 30.0,
+  "match_orig_frames": true,
+  "clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst",
+   "wax"
+  ],
+  "clip_ranges": {
+   "working_pre": [
+    0,
+    21
+   ],
+   "working_loop": [
+    9,
+    21
+   ],
+   "working_pst": [
+    21,
+    30
+   ],
+   "wax": [
+    0,
+    21
+   ]
+  },
+  "prompt": "再生成一个角色进入运载管道的 GIF：角色先站着左右张望并转身背对画面，然后双脚离地、双臂张开漂浮在管道中随气流轻轻晃动，最后恢复站立。不要出现任何管道、按钮、工具和场景道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面",
+  "clip_prefix": "whale_tube_",
+  "prefix_clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ]
+ },
+ "loco_tube": {
+  "zh": "管道内移动",
+  "gif": "进入运载管道.gif",
+  "src_anim": "anim_loco_tube_anim.bytes",
+  "vanilla": "anim_loco_tube_kanim",
+  "pack": "extra3",
+  "build": false,
+  "fps": 30.0,
+  "root_motion": true,
+  "reuse_symbol_kind": "tube_launcher",
+  "static_frame": 14,
+  "clips": [
+   "tube_idle_pre",
+   "tube_idle_loop",
+   "tube_idle_pst",
+   "tube_tube_0_1_loop",
+   "tube_tube_0_-1_loop",
+   "tube_tube_1_0_loop",
+   "tube_floor_0_-1",
+   "tube_floor_0_-2",
+   "tube_floor_-1_1",
+   "tube_floor_-2_1",
+   "tube_floor_-1_2",
+   "tube_floor_1_1",
+   "tube_floor_2_1",
+   "tube_floor_1_2",
+   "tube_floor_1_0",
+   "tube_floor_1_-1",
+   "tube_floor_1_-2",
+   "tube_floor_2_0",
+   "tube_floor_2_-1",
+   "tube_floor_2_-2",
+   "floor_tube_0_2",
+   "tube_ladder_1_0",
+   "tube_ladder_1_-1",
+   "tube_ladder_1_-2",
+   "tube_ladder_2_0",
+   "tube_ladder_2_-1",
+   "tube_ladder_2_-2",
+   "tube_ladder_0_-1",
+   "tube_ladder_0_-2",
+   "tube_ladder_-1_1",
+   "tube_ladder_-2_1",
+   "tube_ladder_-1_2",
+   "tube_ladder_1_1",
+   "tube_ladder_2_1",
+   "tube_ladder_1_2",
+   "tube_pole_1_0",
+   "tube_pole_1_-1",
+   "tube_pole_1_-2",
+   "tube_pole_2_0",
+   "tube_pole_2_-1",
+   "tube_pole_2_-2",
+   "tube_pole_0_-1",
+   "tube_pole_0_-2",
+   "tube_pole_-1_1",
+   "tube_pole_-2_1",
+   "tube_pole_-1_2",
+   "tube_pole_1_1",
+   "tube_pole_2_1",
+   "tube_pole_1_2",
+   "tube_ladder_0_1",
+   "tube_ladder_0_2",
+   "tube_pole_0_1",
+   "tube_pole_0_2"
+  ],
+  "prompt": "复用“进入运载管道.gif”第 15 帧（0 起算第 14 帧）的背面漂浮图，作为所有管道内移动 clip 的静态背面图；保留原版逐 clip 帧数、脚下原点根位移，并按原版躯干矩阵对每一帧施加同样的旋转，使水平/斜向/向下管道中背面图随方向旋转。",
+  "orig_rotation": true,
+  "clip_y_fix": {
+   "tube_idle_pre": 12.07,
+   "tube_tube_0_1_loop": 15.6,
+   "tube_tube_0_-1_loop": 30.2,
+   "tube_tube_1_0_loop": 29.73,
+   "tube_floor_0_-1": 10.18,
+   "tube_floor_0_-2": 18.12,
+   "tube_floor_-1_1": 12.04,
+   "tube_floor_-2_1": 12.05,
+   "tube_floor_-1_2": 12.05,
+   "tube_floor_1_1": 12.02,
+   "tube_floor_2_1": 12.0,
+   "tube_floor_1_2": 12.0,
+   "tube_floor_1_0": -2.63,
+   "tube_floor_1_-1": 18.56,
+   "tube_floor_1_-2": 18.61,
+   "tube_floor_2_0": 4.69,
+   "tube_floor_2_-1": 18.51,
+   "tube_floor_2_-2": 18.54,
+   "floor_tube_0_2": -159.04,
+   "tube_ladder_1_0": -8.36,
+   "tube_ladder_1_-1": 3.31,
+   "tube_ladder_1_-2": 3.43,
+   "tube_ladder_2_0": -5.33,
+   "tube_ladder_2_-1": 3.28,
+   "tube_ladder_2_-2": 3.38,
+   "tube_ladder_0_-1": 3.04,
+   "tube_ladder_0_-2": 3.07,
+   "tube_ladder_-1_1": 12.08,
+   "tube_ladder_-2_1": 12.06,
+   "tube_ladder_-1_2": 12.05,
+   "tube_ladder_1_1": 12.03,
+   "tube_ladder_2_1": 12.03,
+   "tube_ladder_1_2": 12.01,
+   "tube_pole_1_0": -9.35,
+   "tube_pole_1_-1": 1.31,
+   "tube_pole_1_-2": 1.43,
+   "tube_pole_2_0": -5.33,
+   "tube_pole_2_-1": 1.28,
+   "tube_pole_2_-2": 1.38,
+   "tube_pole_0_-1": 1.04,
+   "tube_pole_0_-2": 1.07,
+   "tube_pole_-1_1": 12.05,
+   "tube_pole_-2_1": 12.05,
+   "tube_pole_-1_2": 12.05,
+   "tube_pole_1_1": 12.0,
+   "tube_pole_2_1": 12.0,
+   "tube_pole_1_2": 12.01,
+   "tube_ladder_0_1": 12.08,
+   "tube_ladder_0_2": 12.07,
+   "tube_pole_0_1": 12.08,
+   "tube_pole_0_2": 12.07
+  }
+ },
+ "machine": {
+  "zh": "操作机器（背身侧面）",
+  "gif": "操作机器.gif",
+  "src_anim": "anim_use_machine_anim.bytes",
+  "vanilla": "anim_use_machine_kanim",
+  "applies_to": [
+   "anim_use_machine_anim",
+   "anim_interacts_generatormanual_anim",
+   "anim_interacts_cookstation_anim",
+   "anim_interacts_cookstation_gourtmet_anim",
+   "anim_interacts_metalrefinery_anim",
+   "anim_interacts_fabricator_generic_anim"
+  ],
+  "pack": "extra1",
+  "clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ],
+  "clip_ranges": {
+   "working_pre": [
+    0,
+    5
+   ],
+   "working_loop": [
+    5,
+    25
+   ],
+   "working_pst": [
+    25,
+    30
+   ]
+  },
+  "clip_prefix": "whale_machine_",
+  "prefix_clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ],
+  "pin_floor": true,
+  "prompt": "再生成一个角色操作工业机器的 GIF：角色背对镜头、身体略侧向右方，露出一点侧脸，站在画面中，双臂抬起在身前反复按压、拧动、操作看不见的机器面板，肩膀和身体有节奏地小幅前后晃动，手臂动作自然连贯，循环流畅。不要出现任何机器、工具、按钮和场景道具，只要人物。人物在画面正中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "toilet": {
+  "zh": "上厕所（正面偏右）",
+  "gif": "上厕所.gif",
+  "src_anim": "anim_interacts_toiletflush_anim.bytes",
+  "vanilla": "anim_interacts_toiletflush_kanim",
+  "applies_to": [
+   "anim_interacts_outhouse_anim",
+   "anim_interacts_toiletflush_anim",
+   "anim_interacts_toilet_wall_anim",
+   "anim_interacts_gravitas_toilet_anim"
+  ],
+  "pack": "extra1",
+  "clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ],
+  "clip_ranges": {
+   "working_pre": [
+    0,
+    5
+   ],
+   "working_loop": [
+    5,
+    25
+   ],
+   "working_pst": [
+    25,
+    30
+   ]
+  },
+  "clip_prefix": "whale_toilet_",
+  "prefix_clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ],
+  "pin_floor": true,
+  "x_shift_px": 50,
+  "prompt": "再生成一个角色上厕所的 GIF：角色正面朝向画面，保持坐姿（像坐在马桶上一样，膝盖弯曲、大腿向前、双手放在膝盖上），不要站立；身体微微前倾，头部和身体有轻微自然晃动，表情放松。不要出现马桶、卫生纸、工具和任何场景道具，只要人物。人物放在画面正中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "sad": {
+  "zh": "难过/蜷缩",
+  "gif": "难过.gif",
+  "src_anim": "anim_emotes_default_anim.bytes",
+  "vanilla": "anim_emotes_default_kanim",
+  "pack": "extra1",
+  "fps": 15.0,
+  "pin_floor": true,
+  "clips": [],
+  "prompt": "再生成一个角色难过的 GIF：角色正面朝向画面，慢慢蹲下蜷缩身体、双手抱膝，低着头轻轻抽泣，肩膀一耸一耸，情绪低落，动作自然连贯，循环流畅。不要出现任何道具和场景物品，只要人物。人物在画面正中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "happy": {
+  "zh": "开心/欢呼",
+  "gif": "开心.gif",
+  "src_anim": "anim_emotes_default_anim.bytes",
+  "vanilla": "anim_emotes_default_kanim",
+  "pack": "extra1",
+  "fps": 15.0,
+  "pin_floor": true,
+  "clips": [],
+  "prompt": "再生成一个角色开心的 GIF：角色正面朝向画面，开心地笑起来，双手举过头顶欢呼、左右挥手，并轻轻上下蹦跳，动作活泼连贯，循环流畅。不要出现任何道具和场景物品，只要人物。人物在画面正中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "shiver": {
+  "zh": "发抖/冷",
+  "gif": "发抖.gif",
+  "src_anim": "anim_emotes_default_anim.bytes",
+  "vanilla": "anim_emotes_default_kanim",
+  "pack": "extra1",
+  "fps": 15.0,
+  "pin_floor": true,
+  "clips": [],
+  "prompt": "再生成一个角色很冷的 GIF：角色正面朝向画面，双手抱紧自己的手臂和肩膀，缩着脖子，身体瑟瑟发抖，牙齿打架，偶尔轻轻跺脚，动作循环流畅。不要出现任何道具和场景物品，只要人物。人物在画面正中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "sleep": {
+  "zh": "侧躺盖被呼吸睡觉",
+  "gif": "睡觉_侧躺被子.gif",
+  "src_anim": "anim_emotes_default_anim.bytes",
+  "vanilla": "anim_emotes_default_kanim",
+  "pack": "extra1",
+  "fps": 15.0,
+  "clips": [
+   "working_loop"
+  ],
+  "prompt": "生成一个角色侧躺睡觉的 GIF：角色横向侧卧在画面中（头朝画面右侧、脚朝画面左侧，侧脸朝外，双眼闭合），身上盖着一床浅蓝白色小被子，被子盖到胸口，露出头部和肩膀，胸口随呼吸轻微起伏，嘴巴微微张开、一张一合地缓慢呼吸，动作安静循环流畅。不要出现床、枕头、床架或任何家具，只要人物和盖在身上的被子。人物在画面中心，只做动作，不移动。背景纯白，不要移动镜头，确保人物不超出画面",
+  "clip_prefix": "whale_sleep_",
+  "prefix_clips": [
+   "working_loop"
+  ],
+  "applies_to": [
+   "anim_sleep_bed_anim",
+   "anim_rest_bed_anim",
+   "anim_sleep_bed_pacify_anim"
+  ],
+  "clip_frame_offsets": {
+   "working_loop": [
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ],
+    [
+     130.2,
+     35.8
+    ]
+   ]
+  }
+ },
+ "bladder": {
+  "zh": "憋尿",
+  "gif": "憋尿.gif",
+  "src_anim": "anim_emotes_default_anim.bytes",
+  "vanilla": "anim_emotes_default_kanim",
+  "pack": "extra1",
+  "fps": 15.0,
+  "pin_floor": true,
+  "clips": [],
+  "prompt": "再生成一个角色憋尿的 GIF：角色正面朝向画面，双腿夹紧、膝盖并拢，双手捂住肚子下方，身体左右扭动、原地小碎步踮脚，看起来很着急，动作循环流畅。不要出现马桶、道具和场景物品，只要人物。人物在画面正中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "angry": {
+  "zh": "生气/踢打",
+  "gif": "生气.gif",
+  "src_anim": "anim_emotes_default_anim.bytes",
+  "vanilla": "anim_emotes_default_kanim",
+  "pack": "extra1",
+  "fps": 15.0,
+  "pin_floor": true,
+  "clips": [],
+  "prompt": "再生成一个角色生气的 GIF：角色正面朝向画面，气得跺脚，双手握拳在身前用力挥舞、偶尔抬脚踢打，身体前倾左右晃动，动作有力量并循环流畅。不要出现任何工具、墙壁、道具和场景物品，只要人物。人物在画面正中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "emotes": {
+  "zh": "表情动作",
+  "gif": "难过.gif",
+  "src_anim": "anim_emotes_default_anim.bytes",
+  "vanilla": "anim_emotes_default_kanim",
+  "pack": "extra1",
+  "clips": [
+   "warm_default",
+   "emote_depressed",
+   "fatigue_pre",
+   "fatigue_loop",
+   "fatigue_pst",
+   "death_freeze_trans",
+   "death_freeze_solid",
+   "death_suffocation",
+   "dead_on_back",
+   "kick_pre",
+   "kick_loop",
+   "kick_pst",
+   "break_pre",
+   "break_loop_punch",
+   "break_loop_kick",
+   "break_pst",
+   "fetal_pre",
+   "fetal_loop",
+   "fetal_pst",
+   "entombed_floor",
+   "entombed_ceiling",
+   "entombed_total"
+  ],
+  "virtual_clips": {
+   "warm_default": {
+    "src": "shiver"
+   },
+   "emote_depressed": {
+    "src": "sad"
+   },
+   "fatigue_pre": {
+    "src": "toilet",
+    "range": [
+     0,
+     6
+    ]
+   },
+   "fatigue_loop": {
+    "src": "toilet",
+    "range": [
+     6,
+     24
+    ]
+   },
+   "fatigue_pst": {
+    "src": "toilet",
+    "range": [
+     24,
+     30
+    ]
+   },
+   "death_freeze_trans": {
+    "src": "shiver"
+   },
+   "death_freeze_solid": {
+    "src": "shiver",
+    "range": [
+     0,
+     1
+    ]
+   },
+   "death_suffocation": {
+    "src": "sleep"
+   },
+   "dead_on_back": {
+    "src": "sleep",
+    "range": [
+     24,
+     30
+    ]
+   },
+   "kick_pre": {
+    "src": "angry",
+    "range": [
+     0,
+     6
+    ]
+   },
+   "kick_loop": {
+    "src": "angry",
+    "range": [
+     6,
+     24
+    ]
+   },
+   "kick_pst": {
+    "src": "angry",
+    "range": [
+     24,
+     30
+    ]
+   },
+   "break_pre": {
+    "src": "angry",
+    "range": [
+     0,
+     6
+    ]
+   },
+   "break_loop_punch": {
+    "src": "angry",
+    "range": [
+     6,
+     24
+    ]
+   },
+   "break_loop_kick": {
+    "src": "angry",
+    "range": [
+     6,
+     24
+    ]
+   },
+   "break_pst": {
+    "src": "angry",
+    "range": [
+     24,
+     30
+    ]
+   },
+   "fetal_pre": {
+    "src": "sad",
+    "range": [
+     0,
+     6
+    ]
+   },
+   "fetal_loop": {
+    "src": "sad",
+    "range": [
+     6,
+     24
+    ]
+   },
+   "fetal_pst": {
+    "src": "sad",
+    "range": [
+     24,
+     30
+    ]
+   },
+   "entombed_floor": {
+    "src": "build_in_place"
+   },
+   "entombed_ceiling": {
+    "src": "build_in_place"
+   },
+   "entombed_total": {
+    "src": "build_in_place"
+   },
+   "cheer_pre": {
+    "src": "happy",
+    "range": [
+     0,
+     6
+    ],
+    "count": 19
+   },
+   "cheer_loop": {
+    "src": "happy",
+    "range": [
+     6,
+     24
+    ],
+    "count": 55
+   },
+   "cheer_pst": {
+    "src": "happy",
+    "range": [
+     24,
+     30
+    ],
+    "count": 9
+   },
+   "clapcheer_pre": {
+    "src": "happy",
+    "range": [
+     0,
+     6
+    ],
+    "count": 12
+   },
+   "clapcheer_loop": {
+    "src": "happy",
+    "range": [
+     6,
+     24
+    ],
+    "count": 41
+   },
+   "clapcheer_pst": {
+    "src": "happy",
+    "range": [
+     24,
+     30
+    ],
+    "count": 9
+   }
+  }
+ },
+ "base_emotes_reuse": {
+  "zh": "待机呼吸/梯子呼吸与疲劳（复用 base 包）",
+  "build": false,
+  "src_anim": "anim_emotes_default_anim.bytes",
+  "vanilla": "anim_emotes_default_kanim",
+  "preview_pack": "skin_whale_base",
+  "clips": [
+   "breathe_pre",
+   "breathe_loop",
+   "breathe_pst",
+   "ladder_breathe_pre",
+   "ladder_breathe_loop",
+   "ladder_breathe_pst",
+   "ladder_fatigue_pre",
+   "ladder_fatigue_loop",
+   "ladder_fatigue_pst"
+  ]
+ },
+ "emote_swim": {
+  "zh": "游泳呼吸（复用运载管道漂浮帧）",
+  "gif": "进入运载管道.gif",
+  "src_anim": "anim_emotes_default_anim.bytes",
+  "vanilla": "anim_emotes_default_kanim",
+  "pack": "extra3",
+  "clips": [
+   "swim_breathe_loop"
+  ],
+  "virtual_clips": {
+   "swim_breathe_loop": {
+    "src": "tube_launcher",
+    "range": [
+     9,
+     21
+    ],
+    "count": 37
+   }
+  }
+ },
+ "generic_convo": {
+  "zh": "闲聊表情",
+  "gif": "开心.gif",
+  "src_anim": "anim_generic_convo_anim.bytes",
+  "vanilla": "anim_generic_convo_kanim",
+  "pack": "extra1",
+  "clips": [
+   "happy1",
+   "happy2",
+   "happy3",
+   "happy4",
+   "happy5",
+   "happy6",
+   "happy7",
+   "happy8",
+   "unhappy1",
+   "unhappy2",
+   "unhappy3",
+   "unhappy4",
+   "unhappy5",
+   "unhappy6",
+   "unhappy7",
+   "unhappy8"
+  ],
+  "virtual_clips": {
+   "happy1": {
+    "src": "happy",
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ]
+   },
+   "happy2": {
+    "src": "happy",
+    "frames": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2
+    ]
+   },
+   "happy3": {
+    "src": "happy",
+    "frames": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "happy4": {
+    "src": "happy",
+    "frames": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "happy5": {
+    "src": "happy",
+    "frames": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "happy6": {
+    "src": "happy",
+    "frames": [
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   },
+   "happy7": {
+    "src": "happy",
+    "frames": [
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "happy8": {
+    "src": "happy",
+    "frames": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   "unhappy1": {
+    "src": "sad",
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ]
+   },
+   "unhappy2": {
+    "src": "sad",
+    "frames": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2
+    ]
+   },
+   "unhappy3": {
+    "src": "sad",
+    "frames": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "unhappy4": {
+    "src": "sad",
+    "frames": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "unhappy5": {
+    "src": "sad",
+    "frames": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "unhappy6": {
+    "src": "sad",
+    "frames": [
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   },
+   "unhappy7": {
+    "src": "sad",
+    "frames": [
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "unhappy8": {
+    "src": "sad",
+    "frames": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  }
+ },
+ "base_generic_idle": {
+  "zh": "闲聊待机（复用 base 待机）",
+  "build": false,
+  "src_anim": "anim_generic_convo_anim.bytes",
+  "vanilla": "anim_generic_convo_kanim",
+  "preview_pack": "skin_whale_base",
+  "clips": [
+   "idle"
+  ]
+ },
+ "dead_dupe": {
+  "zh": "死亡反应",
+  "gif": "睡觉.gif",
+  "src_anim": "anim_dead_dupe_anim.bytes",
+  "vanilla": "anim_dead_dupe_kanim",
+  "pack": "extra1",
+  "clips": [
+   "react_pre",
+   "react_pst"
+  ],
+  "virtual_clips": {
+   "react_pre": {
+    "src": "shiver"
+   },
+   "react_pst": {
+    "src": "sleep"
+   }
+  }
+ },
+ "highfive": {
+  "zh": "击掌",
+  "gif": "开心.gif",
+  "src_anim": "anim_highfive_anim.bytes",
+  "vanilla": "anim_highfive_kanim",
+  "pack": "extra1",
+  "clips": [
+   "high_five_l",
+   "high_five_r"
+  ],
+  "virtual_clips": {
+   "high_five_l": {
+    "src": "happy"
+   },
+   "high_five_r": {
+    "src": "happy"
+   }
+  }
+ },
+ "healing_bed": {
+  "zh": "治疗床（睡觉）",
+  "gif": "睡觉.gif",
+  "src_anim": "anim_healing_bed_anim.bytes",
+  "vanilla": "anim_healing_bed_kanim",
+  "pack": "extra1",
+  "clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ],
+  "clip_prefix": "whale_heal_",
+  "prefix_clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ],
+  "virtual_clips": {
+   "working_pre": {
+    "src": "sleep",
+    "range": [
+     0,
+     6
+    ]
+   },
+   "working_loop": {
+    "src": "sleep",
+    "range": [
+     6,
+     24
+    ]
+   },
+   "working_pst": {
+    "src": "sleep",
+    "range": [
+     24,
+     30
+    ]
+   }
+  }
+ },
+ "idle_bladder_variant": {
+  "zh": "憋尿待机",
+  "gif": "憋尿.gif",
+  "src_anim": "anim_idle_bladder_anim.bytes",
+  "vanilla": "anim_idle_bladder_kanim",
+  "pack": "extra1",
+  "clips": [
+   "idle_pre",
+   "idle_default",
+   "idle_pst"
+  ],
+  "clip_prefix": "whale_bladder_",
+  "prefix_clips": [
+   "idle_pre",
+   "idle_default",
+   "idle_pst"
+  ],
+  "virtual_clips": {
+   "idle_pre": {
+    "src": "bladder",
+    "range": [
+     0,
+     6
+    ]
+   },
+   "idle_default": {
+    "src": "bladder",
+    "range": [
+     6,
+     24
+    ]
+   },
+   "idle_pst": {
+    "src": "bladder",
+    "range": [
+     24,
+     30
+    ]
+   }
+  }
+ },
+ "idle_cold_variant": {
+  "zh": "寒冷发抖待机",
+  "gif": "发抖.gif",
+  "src_anim": "anim_idle_cold_anim.bytes",
+  "vanilla": "anim_idle_cold_kanim",
+  "pack": "extra1",
+  "clips": [
+   "idle_pre",
+   "idle_default",
+   "idle_pst"
+  ],
+  "clip_prefix": "whale_cold_",
+  "prefix_clips": [
+   "idle_pre",
+   "idle_default",
+   "idle_pst"
+  ],
+  "virtual_clips": {
+   "idle_pre": {
+    "src": "shiver",
+    "range": [
+     0,
+     6
+    ]
+   },
+   "idle_default": {
+    "src": "shiver",
+    "range": [
+     6,
+     24
+    ]
+   },
+   "idle_pst": {
+    "src": "shiver",
+    "range": [
+     24,
+     30
+    ]
+   }
+  }
+ },
+ "idle_happy_variant": {
+  "zh": "开心待机",
+  "gif": "开心.gif",
+  "src_anim": "anim_idle_happy_anim.bytes",
+  "vanilla": "anim_idle_happy_kanim",
+  "pack": "extra1",
+  "clips": [
+   "idle_default"
+  ],
+  "clip_prefix": "whale_happy_",
+  "prefix_clips": [
+   "idle_pre",
+   "idle_default",
+   "idle_pst"
+  ],
+  "virtual_clips": {
+   "idle_pre": {
+    "src": "happy",
+    "range": [
+     0,
+     6
+    ]
+   },
+   "idle_default": {
+    "src": "happy",
+    "range": [
+     6,
+     24
+    ]
+   },
+   "idle_pst": {
+    "src": "happy",
+    "range": [
+     24,
+     30
+    ]
+   }
+  }
+ },
+ "idle_food_variant": {
+  "zh": "饥饿待机",
+  "gif": "难过.gif",
+  "src_anim": "anim_idle_food_anim.bytes",
+  "vanilla": "anim_idle_food_kanim",
+  "pack": "extra1",
+  "clips": [
+   "idle_default"
+  ],
+  "clip_prefix": "whale_food_",
+  "prefix_clips": [
+   "idle_pre",
+   "idle_default",
+   "idle_pst"
+  ],
+  "virtual_clips": {
+   "idle_pre": {
+    "src": "sad",
+    "range": [
+     0,
+     6
+    ]
+   },
+   "idle_default": {
+    "src": "sad",
+    "range": [
+     6,
+     24
+    ]
+   },
+   "idle_pst": {
+    "src": "sad",
+    "range": [
+     24,
+     30
+    ]
+   }
+  }
+ },
+ "dance": {
+  "zh": "跳舞",
+  "gif": "开心.gif",
+  "src_anim": "anim_interacts_robotdance_anim.bytes",
+  "vanilla": "anim_interacts_robotdance_kanim",
+  "applies_to": [
+   "anim_interacts_robotdance_anim",
+   "anim_interacts_robotdance1_anim",
+   "anim_interacts_phonobox_danceone_anim",
+   "anim_interacts_phonobox_dancetwo_anim",
+   "anim_interacts_phonobox_dancethree_anim"
+  ],
+  "pack": "extra1",
+  "fps": 15.0,
+  "clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ],
+  "clip_prefix": "whale_dance_",
+  "prefix_clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ],
+  "virtual_clips": {
+   "working_pre": {
+    "src": "happy",
+    "range": [
+     0,
+     6
+    ],
+    "count": 12
+   },
+   "working_loop": {
+    "src": "happy",
+    "range": [
+     6,
+     24
+    ],
+    "count": 45
+   },
+   "working_pst": {
+    "src": "happy",
+    "range": [
+     24,
+     30
+    ],
+    "count": 9
+   }
+  },
+  "prompt": "复用开心/欢呼.gif（举手蹦跳）作为跳舞机与机器人舞蹈的交互动画，帧数对齐原版节奏。"
+ },
+ "arcade": {
+  "zh": "打游戏（街机）",
+  "gif": "操作机器.gif",
+  "src_anim": "anim_interacts_arcade_cabinet_playerone_anim.bytes",
+  "vanilla": "anim_interacts_arcade_cabinet_playerone_kanim",
+  "applies_to": [
+   "anim_interacts_arcade_cabinet_playerone_anim",
+   "anim_interacts_arcade_cabinet_playertwo_anim"
+  ],
+  "pack": "extra1",
+  "fps": 15.0,
+  "clips": [
+   "working_pre",
+   "working_loop_one_p",
+   "working_loop_two_p",
+   "working_pst"
+  ],
+  "clip_prefix": "whale_arcade_",
+  "prefix_clips": [
+   "working_pre",
+   "working_loop_one_p",
+   "working_loop_two_p",
+   "working_pst",
+   "r_working_pre",
+   "r_working_loop_two_p",
+   "r_working_pst"
+  ],
+  "virtual_clips": {
+   "working_pre": {
+    "src": "machine",
+    "range": [
+     0,
+     5
+    ],
+    "count": 10
+   },
+   "working_loop_one_p": {
+    "src": "machine",
+    "range": [
+     5,
+     25
+    ],
+    "count": 40
+   },
+   "working_loop_two_p": {
+    "src": "machine",
+    "range": [
+     5,
+     25
+    ],
+    "count": 40
+   },
+   "working_pst": {
+    "src": "machine",
+    "range": [
+     25,
+     30
+    ],
+    "count": 10
+   },
+   "r_working_pre": {
+    "src": "machine",
+    "range": [
+     0,
+     5
+    ],
+    "count": 10,
+    "mirror": true
+   },
+   "r_working_loop_two_p": {
+    "src": "machine",
+    "range": [
+     5,
+     25
+    ],
+    "count": 40,
+    "mirror": true
+   },
+   "r_working_pst": {
+    "src": "machine",
+    "range": [
+     25,
+     30
+    ],
+    "count": 10,
+    "mirror": true
+   }
+  },
+  "prompt": "复用操作机器.gif（背身侧面按面板）作为街机一人/二人游玩交互动画；playerone 用 working_loop_one_p，playertwo（右侧）用镜像的 r_working_pre / r_working_loop_two_p / r_working_pst。"
+ },
+ "geotuner": {
+  "zh": "操控地质调谐仪",
+  "gif": "操作机器.gif",
+  "src_anim": "anim_interacts_geotuner_anim.bytes",
+  "vanilla": "anim_interacts_geotuner_kanim",
+  "applies_to": [
+   "anim_interacts_geotuner_anim"
+  ],
+  "pack": "extra1",
+  "fps": 30.0,
+  "clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ],
+  "clip_prefix": "whale_geotuner_",
+  "prefix_clips": [
+   "working_pre",
+   "working_loop",
+   "working_pst"
+  ],
+  "virtual_clips": {
+   "working_pre": {
+    "src": "machine",
+    "range": [
+     0,
+     5
+    ],
+    "orig_clip": "working_pre",
+    "orig_props": [
+     "vial",
+     "vials",
+     "orange",
+     "drop",
+     "drop2"
+    ]
+   },
+   "working_loop": {
+    "src": "machine",
+    "range": [
+     5,
+     25
+    ],
+    "orig_clip": "working_loop",
+    "orig_props": [
+     "vial",
+     "vials",
+     "orange",
+     "drop",
+     "drop2"
+    ]
+   },
+   "working_pst": {
+    "src": "machine",
+    "range": [
+     25,
+     30
+    ],
+    "orig_clip": "working_pst",
+    "orig_props": [
+     "vial",
+     "vials",
+     "orange",
+     "drop",
+     "drop2"
+    ]
+   }
+  },
+  "prompt": "人物部分复用操作机器.gif；逐帧保留原版 anim_interacts_geotuner 的烧杯/药剂/液滴等道具元素与时间轴，避免覆盖整个动画后地质调谐仪道具丢失。"
+ },
+ "sleep_bed_pre": {
+  "zh": "上床（躺下过渡）",
+  "gif": "上床.gif",
+  "src_anim": "anim_sleep_bed_anim.bytes",
+  "vanilla": "anim_sleep_bed_kanim",
+  "pack": "extra4",
+  "fps": 30.0,
+  "root_motion": false,
+  "match_orig_frames": true,
+  "clips": [
+   "working_pre",
+   "hat_pre"
+  ],
+  "clip_prefix": "whale_sleep_",
+  "prefix_clips": [
+   "working_pre",
+   "hat_pre"
+  ],
+  "prompt": "生成一个角色上床睡觉的过渡动作 GIF：角色先是站立在画面中心，然后弯身向前倒、躺下，最后横向平躺在画面中（头朝画面左侧，脚朝画面右侧，仰面朝天，双眼闭合，双手平放在身体两侧），停在睡觉姿势。不要出现床、枕头、被子和任何道具场景物品，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面",
+  "clip_ranges": {
+   "working_pre": [
+    0,
+    30
+   ],
+   "hat_pre": [
+    0,
+    30
+   ]
+  },
+  "applies_to": [
+   "anim_sleep_bed_anim",
+   "anim_rest_bed_anim",
+   "anim_sleep_bed_pacify_anim"
+  ],
+  "mirror_frames": true,
+  "clip_frame_offsets": {
+   "working_pre": [
+    [
+     7.5,
+     12.1
+    ],
+    [
+     8.5,
+     12.6
+    ],
+    [
+     18.5,
+     9.1
+    ],
+    [
+     36.5,
+     6.6
+    ],
+    [
+     69.5,
+     1.1
+    ],
+    [
+     92.5,
+     5.1
+    ],
+    [
+     104.0,
+     2.6
+    ],
+    [
+     105.0,
+     -2.9
+    ],
+    [
+     101.0,
+     0.1
+    ],
+    [
+     94.0,
+     -3.9
+    ],
+    [
+     87.5,
+     -16.4
+    ],
+    [
+     84.0,
+     -16.4
+    ],
+    [
+     83.5,
+     -22.9
+    ],
+    [
+     87.0,
+     -28.9
+    ],
+    [
+     88.5,
+     -35.9
+    ],
+    [
+     108.5,
+     -40.4
+    ],
+    [
+     118.5,
+     -43.9
+    ],
+    [
+     120.5,
+     -46.9
+    ],
+    [
+     94.0,
+     -49.9
+    ],
+    [
+     96.0,
+     -50.4
+    ],
+    [
+     109.5,
+     -57.4
+    ],
+    [
+     111.0,
+     -56.4
+    ]
+   ]
+  }
+ },
+ "sleep_bed_pst": {
+  "zh": "下床（起身过渡）",
+  "gif": "下床.gif",
+  "src_anim": "anim_sleep_bed_anim.bytes",
+  "vanilla": "anim_sleep_bed_kanim",
+  "pack": "extra4",
+  "fps": 30.0,
+  "root_motion": false,
+  "match_orig_frames": true,
+  "clips": [
+   "working_pst",
+   "hat_pst"
+  ],
+  "clip_prefix": "whale_sleep_",
+  "prefix_clips": [
+   "working_pst",
+   "hat_pst"
+  ],
+  "prompt": "生成一个角色下床起身的过渡动作 GIF：角色一开始横向平躺在画面中（头朝画面左侧，脚朝画面右侧，仰面朝天，双眼闭合），然后睁眼、抬身坐起来，最后站起来直立，停在站立姿势。不要出现床、枕头、被子和任何道具场景物品，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面",
+  "clip_ranges": {
+   "working_pst": [
+    0,
+    30
+   ],
+   "hat_pst": [
+    0,
+    30
+   ]
+  },
+  "applies_to": [
+   "anim_sleep_bed_anim",
+   "anim_rest_bed_anim",
+   "anim_sleep_bed_pacify_anim"
+  ],
+  "mirror_frames": true,
+  "clip_frame_offsets": {
+   "working_pst": [
+    [
+     115.0,
+     -51.0
+    ],
+    [
+     113.5,
+     -50.5
+    ],
+    [
+     111.5,
+     -50.0
+    ],
+    [
+     99.0,
+     -44.0
+    ],
+    [
+     98.0,
+     -41.5
+    ],
+    [
+     125.0,
+     -37.5
+    ],
+    [
+     125.0,
+     -36.0
+    ],
+    [
+     121.0,
+     -33.0
+    ],
+    [
+     107.5,
+     -19.5
+    ],
+    [
+     111.5,
+     -6.5
+    ],
+    [
+     124.0,
+     16.0
+    ],
+    [
+     130.0,
+     28.0
+    ],
+    [
+     127.5,
+     37.0
+    ],
+    [
+     123.5,
+     41.5
+    ],
+    [
+     102.5,
+     39.5
+    ],
+    [
+     104.5,
+     44.0
+    ],
+    [
+     99.0,
+     42.5
+    ],
+    [
+     90.0,
+     38.5
+    ],
+    [
+     70.0,
+     41.0
+    ],
+    [
+     47.5,
+     44.5
+    ],
+    [
+     40.0,
+     50.0
+    ],
+    [
+     36.5,
+     50.5
+    ]
+   ]
+  }
+ },
+ "morning_stretch": {
+  "zh": "起床伸懒腰",
+  "gif": "伸懒腰.gif",
+  "src_anim": "anim_react_morning_stretch_anim.bytes",
+  "vanilla": "anim_react_morning_stretch_kanim",
+  "pack": "extra4",
+  "fps": 15.0,
+  "root_motion": false,
+  "match_orig_frames": false,
+  "clips": [
+   "react"
+  ],
+  "clip_prefix": "whale_stretch_",
+  "prefix_clips": [
+   "react"
+  ],
+  "prompt": "生成一个角色起床伸懒腰的 GIF：角色先站立在画面中心，然后闭眼打哈欠、双手举过头顶向上高高伸展并张开，身体微微后仰，随后放下双手恢复站立。不要出现床、枕头、被子和任何道具场景物品，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+ },
+ "ladder_jump": {
+  "zh": "梯子/消防杆抓握衔接（站立↔侧背面抓杆）",
+  "gif": "抓杆过渡_站到抓.gif",
+  "src_anim": "anim_loco_new_anim.bytes",
+  "extra_src_anims": [
+   "anim_loco_firepole_anim.bytes",
+   "anim_loco_swim_anim.bytes"
+  ],
+  "vanilla": "anim_loco_new_kanim",
+  "pack": "extra4",
+  "fps": 30.0,
+  "root_motion": false,
+  "match_orig_frames": true,
+  "clip_prefix": "whale_grip_",
+  "prefix_clips": [
+   "floor_ladder_1_0",
+   "floor_ladder_2_0",
+   "floor_pole_0_0",
+   "pole_floor_0_0",
+   "floor_pole_0_1",
+   "pole_floor_0_-1",
+   "floor_pole_1_0",
+   "floor_pole_0_-1",
+   "pole_floor_0_1",
+   "floor_pole_1_-1",
+   "pole_floor_1_1",
+   "pole_floor_1_0",
+   "floor_pole_1_1",
+   "pole_floor_1_-1",
+   "pole_floor_2_1",
+   "pole_floor_2_0",
+   "pole_floor_2_-1",
+   "floor_pole_2_1",
+   "floor_pole_2_0",
+   "floor_pole_2_-1"
+  ],
+  "clip_sequences": {
+   "floor_ladder_1_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "floor_ladder_2_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "floor_pole_0_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "pole_floor_0_0": [
+    29,
+    28,
+    27,
+    26,
+    25,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "floor_pole_0_1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "pole_floor_0_-1": [
+    29,
+    28,
+    27,
+    26,
+    25,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "floor_pole_1_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "floor_pole_0_-1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "pole_floor_0_1": [
+    29,
+    28,
+    27,
+    26,
+    25,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "floor_pole_1_-1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "pole_floor_1_1": [
+    29,
+    28,
+    27,
+    26,
+    25,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "pole_floor_1_0": [
+    29,
+    28,
+    27,
+    26,
+    25,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "floor_pole_1_1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "pole_floor_1_-1": [
+    29,
+    28,
+    27,
+    26,
+    25,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "pole_floor_2_1": [
+    29,
+    28,
+    27,
+    26,
+    25,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "pole_floor_2_0": [
+    29,
+    28,
+    27,
+    26,
+    25,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "pole_floor_2_-1": [
+    29,
+    28,
+    27,
+    26,
+    25,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "floor_pole_2_1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "floor_pole_2_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "floor_pole_2_-1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  "runtime_root_drive": true,
+  "prompt": "生成一个角色从站立转身抓杆的 GIF：角色先正面站立，然后转身背对/侧对画面并略微侧身，双手向前上方伸出呈上下抓握姿势抓住面前的竖直杆，头侧转，抓住后身体贴着竖直方向轻轻上下起伏保持抓握。不要出现梯子、杆、绳子、工具和任何场景道具，只要人物。人物在画面中心，只做动作，不移动。背景纯白，不要移动镜头，确保人物不超出画面；floor→梯/杆 用整段正放，梯/杆→floor 用倒放，梯/杆↔梯/杆 取抓握段循环，根位移按原版逐帧曲线运行时驱动。 注意原版基础朝向为朝右（x>=0），合成 GIF 整体水平镜像为正面站立→向右侧转身抓杆，游戏内向左移动时由 FlipX 自动镜像。 本次把纯梯子/梯杆之间的跳跃迁到 ladder_climb（背面爬梯）包；此包仅保留 floor↔梯的水平过渡与 floor↔消防杆过渡（侧背面头侧着抓握），终点为消防杆时保持抓握，终点为平地时倒放收尾正面站立。",
+  "clips": [
+   "floor_ladder_1_0",
+   "floor_ladder_2_0",
+   "floor_pole_0_0",
+   "pole_floor_0_0",
+   "floor_pole_0_1",
+   "pole_floor_0_-1",
+   "floor_pole_1_0",
+   "floor_pole_0_-1",
+   "pole_floor_0_1",
+   "floor_pole_1_-1",
+   "pole_floor_1_1",
+   "pole_floor_1_0",
+   "floor_pole_1_1",
+   "pole_floor_1_-1",
+   "pole_floor_2_1",
+   "pole_floor_2_0",
+   "pole_floor_2_-1",
+   "floor_pole_2_1",
+   "floor_pole_2_0",
+   "floor_pole_2_-1"
+  ],
+  "mirror_frames": true
+ },
+ "ladder_climb": {
+  "zh": "梯子背面爬梯衔接（正面站立↔背面爬梯抓握）",
+  "gif": "抓杆过渡_站到背爬.gif",
+  "src_anim": "anim_loco_new_anim.bytes",
+  "extra_src_anims": [
+   "anim_loco_firepole_anim.bytes",
+   "anim_loco_swim_anim.bytes"
+  ],
+  "vanilla": "anim_loco_new_kanim",
+  "pack": "extra4",
+  "fps": 30.0,
+  "root_motion": false,
+  "match_orig_frames": true,
+  "runtime_root_drive": true,
+  "clip_prefix": "whale_grip_",
+  "prefix_clips": [
+   "floor_ladder_0_0",
+   "floor_ladder_0_1",
+   "floor_ladder_0_-1",
+   "floor_ladder_1_1",
+   "floor_ladder_1_-1",
+   "floor_ladder_2_1",
+   "floor_ladder_2_-1",
+   "ladder_floor_0_0",
+   "ladder_floor_0_1",
+   "ladder_floor_0_-1",
+   "ladder_floor_1_1",
+   "ladder_floor_1_0",
+   "ladder_floor_1_-1",
+   "ladder_floor_2_1",
+   "ladder_floor_2_0",
+   "ladder_floor_2_-1"
+  ],
+  "clip_sequences": {
+   "floor_ladder_0_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "floor_ladder_0_1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "floor_ladder_0_-1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "floor_ladder_1_1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "floor_ladder_1_-1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "floor_ladder_2_1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "floor_ladder_2_-1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "ladder_floor_0_0": [
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "ladder_floor_0_1": [
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "ladder_floor_0_-1": [
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "ladder_floor_1_1": [
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "ladder_floor_1_0": [
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "ladder_floor_1_-1": [
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "ladder_floor_2_1": [
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "ladder_floor_2_0": [
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "ladder_floor_2_-1": [
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "mirror_frames": true,
+  "prompt": "复用已有的正面站立→转身抓杆素材与背面爬梯循环素材，合成 24 帧过渡 GIF：前段为正面站立→转身伸手抓杆（向左），随后过渡到完全背面爬梯动作（腿部/身体起伏，循环两段），整体镜像为朝右。floor→梯正向播放（终点为背面抓梯/爬梯）；梯→floor 倒放（终点为正面站立）；梯/杆之间跳跃改由 ladder_back_jump（背面跳_抓梯.gif）提供背面跳背面动作。",
+  "clips": [
+   "floor_ladder_0_0",
+   "floor_ladder_0_1",
+   "floor_ladder_0_-1",
+   "floor_ladder_1_1",
+   "floor_ladder_1_-1",
+   "floor_ladder_2_1",
+   "floor_ladder_2_-1",
+   "ladder_floor_0_0",
+   "ladder_floor_0_1",
+   "ladder_floor_0_-1",
+   "ladder_floor_1_1",
+   "ladder_floor_1_0",
+   "ladder_floor_1_-1",
+   "ladder_floor_2_1",
+   "ladder_floor_2_0",
+   "ladder_floor_2_-1"
+  ]
+ },
+ "tube_jump": {
+  "zh": "管道内转弯（背面漂浮图随原版旋转）",
+  "gif": "进入运载管道.gif",
+  "src_anim": "anim_loco_tube_anim.bytes",
+  "vanilla": "anim_loco_tube_kanim",
+  "pack": "extra3",
+  "fps": 30.0,
+  "root_motion": true,
+  "reuse_symbol_kind": "tube_launcher",
+  "static_frame": 14,
+  "orig_rotation": true,
+  "clip_prefix": "whale_tubejump_",
+  "prefix_clips": [
+   "tube_tube_1_1_y",
+   "tube_tube_1_1_x",
+   "tube_tube_1_-1_y",
+   "tube_tube_1_-1_x",
+   "tube_tube_-1_1_y",
+   "tube_tube_-1_-1_y"
+  ],
+  "clips": [
+   "tube_tube_1_1_y",
+   "tube_tube_1_1_x",
+   "tube_tube_1_-1_y",
+   "tube_tube_1_-1_x",
+   "tube_tube_-1_1_y",
+   "tube_tube_-1_-1_y"
+  ],
+  "clip_y_fix": {},
+  "prompt": "复用“进入运载管道.gif”第15帧的背面漂浮图，按原版 anim_loco_tube_anim 的逐帧 snapto_pivot 根位移与 torso 旋转矩阵驱动 6 个管道转弯 clip，不再使用跳跃动画。"
+ },
+ "swim_tread": {
+  "zh": "水中踩水/上浮下沉待机",
+  "gif": "踩水.gif",
+  "src_anim": "anim_loco_swim_anim.bytes",
+  "vanilla": "anim_loco_swim_kanim",
+  "pack": "extra4",
+  "fps": 30.0,
+  "root_motion": false,
+  "match_orig_frames": true,
+  "clips": [
+   "treading_loop"
+  ],
+  "prompt": "生成一个角色在水中踩水漂浮的 GIF：角色身体直立微微后仰，头部朝上，双臂向身体两侧张开轻轻上下划水，双腿在水中一上一下交替缓慢踢动，身体随水轻微上下浮动，动作循环流畅。不要出现水面、波浪、水花、气泡、泳池或任何道具场景物品，只要人物。人物在画面中心，只做动作，不移动。背景纯白，不要移动镜头，确保人物不超出画面"
+ },
+ "swim_swim": {
+  "zh": "水平游泳划水",
+  "gif": "游泳.gif",
+  "src_anim": "anim_loco_swim_anim.bytes",
+  "vanilla": "anim_loco_swim_kanim",
+  "pack": "extra4",
+  "fps": 30.0,
+  "root_motion": false,
+  "match_orig_frames": true,
+  "clips": [
+   "swim_swim_1_0_loop"
+  ],
+  "prompt": "生成一个角色水平游泳的 GIF：角色身体呈水平俯卧姿势（头朝画面右侧、脚朝画面左侧，脸朝右看向前方），双臂向头顶前方伸直并交替划水，双腿在身后交替上下打水，身体随划水轻微起伏，动作循环流畅。不要出现水面、波浪、水花、气泡、泳池或任何道具场景物品，只要人物。人物在画面中心，只做动作，不移动。背景纯白，不要移动镜头，确保人物不超出画面"
+ },
+ "swim_trans": {
+  "zh": "跳水入水/出水翻上地面/出管道入水（复用 翻越.gif）",
+  "gif": "翻越.gif",
+  "src_anim": "anim_loco_swim_anim.bytes",
+  "vanilla": "anim_loco_swim_kanim",
+  "pack": "extra3",
+  "fps": 30.0,
+  "clips": [
+   "floor_shallow_swim_1_0",
+   "floor_swim_0_1",
+   "floor_swim_1_-1",
+   "floor_swim_1_-2",
+   "floor_swim_1_0",
+   "swim_floor_0_0",
+   "swim_floor_0_1",
+   "swim_floor_1_0",
+   "swim_floor_1_1",
+   "swim_floor_1_2",
+   "tube_swim_0_-1"
+  ],
+  "prompt": "复用侧面翻越 GIF（翻越.gif），按原版游泳与地面/管道衔接 clip 的帧数、30fps 与原版脚下原点逐帧根位移播放（入水、出水翻上地面、管道落入水中）。 不新增贴图：在 extra3 内直接复用已有符号，按原版游泳 clip 帧数重采样并写入逐帧 snapto_pivot 根位移。",
+  "virtual_clips": {
+   "floor_shallow_swim_1_0": {
+    "src": "loco_jump",
+    "count": 13
+   },
+   "floor_swim_0_1": {
+    "src": "loco_jump",
+    "count": 13
+   },
+   "floor_swim_1_-1": {
+    "src": "loco_jump",
+    "count": 46
+   },
+   "floor_swim_1_-2": {
+    "src": "loco_jump",
+    "count": 46
+   },
+   "floor_swim_1_0": {
+    "src": "loco_jump",
+    "count": 13
+   },
+   "swim_floor_0_0": {
+    "src": "loco_jump",
+    "count": 13
+   },
+   "swim_floor_0_1": {
+    "src": "loco_jump",
+    "count": 13
+   },
+   "swim_floor_1_0": {
+    "src": "loco_jump",
+    "count": 21
+   },
+   "swim_floor_1_1": {
+    "src": "loco_jump",
+    "count": 27
+   },
+   "swim_floor_1_2": {
+    "src": "loco_jump",
+    "count": 43
+   },
+   "tube_swim_0_-1": {
+    "src": "loco_jump",
+    "count": 26
+   }
+  }
+ },
+ "swim_climb": {
+  "zh": "水中上下梯子/消防杆衔接（复用 爬梯.gif）",
+  "gif": "爬梯.gif",
+  "src_anim": "anim_loco_swim_anim.bytes",
+  "vanilla": "anim_loco_swim_kanim",
+  "pack": "extra3",
+  "fps": 30.0,
+  "clips": [
+   "ladder_swim_0_0",
+   "ladder_swim_0_1",
+   "pole_swim_0_-1",
+   "pole_swim_0_0",
+   "swim_ladder_0_0",
+   "swim_ladder_0_1",
+   "swim_pole_0_0",
+   "swim_pole_0_1"
+  ],
+  "prompt": "复用爬梯 GIF（爬梯.gif），按原版游泳与梯子/消防杆衔接 clip 的帧数、30fps 与原版脚下原点逐帧根位移播放。 不新增贴图：在 extra3 内直接复用已有符号，按原版游泳 clip 帧数重采样并写入逐帧 snapto_pivot 根位移。",
+  "virtual_clips": {
+   "ladder_swim_0_0": {
+    "src": "loco_ladder",
+    "count": 23
+   },
+   "ladder_swim_0_1": {
+    "src": "loco_ladder",
+    "count": 25
+   },
+   "pole_swim_0_-1": {
+    "src": "loco_ladder",
+    "count": 19
+   },
+   "pole_swim_0_0": {
+    "src": "loco_ladder",
+    "count": 14
+   },
+   "swim_ladder_0_0": {
+    "src": "loco_ladder",
+    "count": 20
+   },
+   "swim_ladder_0_1": {
+    "src": "loco_ladder",
+    "count": 20
+   },
+   "swim_pole_0_0": {
+    "src": "loco_ladder",
+    "count": 14
+   },
+   "swim_pole_0_1": {
+    "src": "loco_ladder",
+    "count": 19
+   }
+  }
+ },
+ "swim_virtual": {
+  "zh": "游泳方向循环与转向衔接（水平游泳图按方向旋转）",
+  "src_anim": "anim_loco_swim_anim.bytes",
+  "vanilla": "anim_loco_swim_kanim",
+  "pack": "extra4",
+  "fps": 30.0,
+  "virtual_clips": {
+   " crap": {
+    "src": "swim_tread",
+    "count": 24
+   },
+   "down_diagonal_trans_swim_0_-1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     45.0,
+     49.09,
+     53.18,
+     57.27,
+     61.36,
+     65.45,
+     69.55,
+     73.64,
+     77.73,
+     81.82,
+     85.91,
+     90.0
+    ]
+   },
+   "down_diagonal_trans_swim_0_1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     45.0,
+     32.73,
+     20.45,
+     8.18,
+     -4.09,
+     -16.36,
+     -28.64,
+     -40.91,
+     -53.18,
+     -65.45,
+     -77.73,
+     -90.0
+    ]
+   },
+   "down_diagonal_trans_swim_1_0": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     45.0,
+     40.91,
+     36.82,
+     32.73,
+     28.64,
+     24.55,
+     20.45,
+     16.36,
+     12.27,
+     8.18,
+     4.09,
+     0.0
+    ]
+   },
+   "down_diagonal_trans_swim_1_1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     45.0,
+     36.82,
+     28.64,
+     20.45,
+     12.27,
+     4.09,
+     -4.09,
+     -12.27,
+     -20.45,
+     -28.64,
+     -36.82,
+     -45.0
+    ]
+   },
+   "down_trans_swim_0_1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     90.0,
+     73.64,
+     57.27,
+     40.91,
+     24.55,
+     8.18,
+     -8.18,
+     -24.55,
+     -40.91,
+     -57.27,
+     -73.64,
+     -90.0
+    ]
+   },
+   "down_trans_swim_1_-1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     90.0,
+     85.91,
+     81.82,
+     77.73,
+     73.64,
+     69.55,
+     65.45,
+     61.36,
+     57.27,
+     53.18,
+     49.09,
+     45.0
+    ]
+   },
+   "down_trans_swim_1_0": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     90.0,
+     81.82,
+     73.64,
+     65.45,
+     57.27,
+     49.09,
+     40.91,
+     32.73,
+     24.55,
+     16.36,
+     8.18,
+     0.0
+    ]
+   },
+   "down_trans_swim_1_1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     90.0,
+     77.73,
+     65.45,
+     53.18,
+     40.91,
+     28.64,
+     16.36,
+     4.09,
+     -8.18,
+     -20.45,
+     -32.73,
+     -45.0
+    ]
+   },
+   "horizontal_trans_shallow_swim_1_0": {
+    "src": "swim_swim",
+    "count": 12
+   },
+   "horizontal_trans_swim_0_-1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     0.0,
+     8.18,
+     16.36,
+     24.55,
+     32.73,
+     40.91,
+     49.09,
+     57.27,
+     65.45,
+     73.64,
+     81.82,
+     90.0
+    ]
+   },
+   "horizontal_trans_swim_0_1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     0.0,
+     -8.18,
+     -16.36,
+     -24.55,
+     -32.73,
+     -40.91,
+     -49.09,
+     -57.27,
+     -65.45,
+     -73.64,
+     -81.82,
+     -90.0
+    ]
+   },
+   "horizontal_trans_swim_1_-1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     0.0,
+     4.09,
+     8.18,
+     12.27,
+     16.36,
+     20.45,
+     24.55,
+     28.64,
+     32.73,
+     36.82,
+     40.91,
+     45.0
+    ]
+   },
+   "horizontal_trans_swim_1_1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     0.0,
+     -4.09,
+     -8.18,
+     -12.27,
+     -16.36,
+     -20.45,
+     -24.55,
+     -28.64,
+     -32.73,
+     -36.82,
+     -40.91,
+     -45.0
+    ]
+   },
+   "shallow_swim_1_0_loop": {
+    "src": "swim_swim",
+    "count": 24
+   },
+   "shallow_trans_swim_0_-1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     0.0,
+     8.18,
+     16.36,
+     24.55,
+     32.73,
+     40.91,
+     49.09,
+     57.27,
+     65.45,
+     73.64,
+     81.82,
+     90.0
+    ]
+   },
+   "shallow_trans_swim_1_-1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     0.0,
+     4.09,
+     8.18,
+     12.27,
+     16.36,
+     20.45,
+     24.55,
+     28.64,
+     32.73,
+     36.82,
+     40.91,
+     45.0
+    ]
+   },
+   "shallow_trans_swim_1_0": {
+    "src": "swim_swim",
+    "count": 12
+   },
+   "shallow_treading_loop": {
+    "src": "swim_tread",
+    "count": 37
+   },
+   "swim_swim_0_-1_loop": {
+    "src": "swim_swim",
+    "count": 24,
+    "rot": 90
+   },
+   "swim_swim_0_1_loop": {
+    "src": "swim_swim",
+    "count": 24,
+    "rot": -90
+   },
+   "swim_swim_1_-1_loop": {
+    "src": "swim_swim",
+    "count": 34,
+    "rot": 45
+   },
+   "swim_swim_1_1_loop": {
+    "src": "swim_swim",
+    "count": 34,
+    "rot": -45
+   },
+   "treading_trans_shallow_swim_1_0": {
+    "src": "swim_swim",
+    "count": 12
+   },
+   "treading_trans_swim_0_-1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot": 90
+   },
+   "treading_trans_swim_1_-1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot": 45
+   },
+   "treading_trans_swim_1_0": {
+    "src": "swim_swim",
+    "count": 12
+   },
+   "up_diagonal_trans_shallow_swim_1_0": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     -45.0,
+     -40.91,
+     -36.82,
+     -32.73,
+     -28.64,
+     -24.55,
+     -20.45,
+     -16.36,
+     -12.27,
+     -8.18,
+     -4.09,
+     0.0
+    ]
+   },
+   "up_diagonal_trans_swim_0_-1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     -45.0,
+     -32.73,
+     -20.45,
+     -8.18,
+     4.09,
+     16.36,
+     28.64,
+     40.91,
+     53.18,
+     65.45,
+     77.73,
+     90.0
+    ]
+   },
+   "up_diagonal_trans_swim_0_1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     -45.0,
+     -49.09,
+     -53.18,
+     -57.27,
+     -61.36,
+     -65.45,
+     -69.55,
+     -73.64,
+     -77.73,
+     -81.82,
+     -85.91,
+     -90.0
+    ]
+   },
+   "up_diagonal_trans_swim_1_-1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     -45.0,
+     -36.82,
+     -28.64,
+     -20.45,
+     -12.27,
+     -4.09,
+     4.09,
+     12.27,
+     20.45,
+     28.64,
+     36.82,
+     45.0
+    ]
+   },
+   "up_diagonal_trans_swim_1_0": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     -45.0,
+     -40.91,
+     -36.82,
+     -32.73,
+     -28.64,
+     -24.55,
+     -20.45,
+     -16.36,
+     -12.27,
+     -8.18,
+     -4.09,
+     0.0
+    ]
+   },
+   "up_trans_swim_0_-1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     -90.0,
+     -73.64,
+     -57.27,
+     -40.91,
+     -24.55,
+     -8.18,
+     8.18,
+     24.55,
+     40.91,
+     57.27,
+     73.64,
+     90.0
+    ]
+   },
+   "up_trans_swim_1_-1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     -90.0,
+     -77.73,
+     -65.45,
+     -53.18,
+     -40.91,
+     -28.64,
+     -16.36,
+     -4.09,
+     8.18,
+     20.45,
+     32.73,
+     45.0
+    ]
+   },
+   "up_trans_swim_1_0": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     -90.0,
+     -81.82,
+     -73.64,
+     -65.45,
+     -57.27,
+     -49.09,
+     -40.91,
+     -32.73,
+     -24.55,
+     -16.36,
+     -8.18,
+     0.0
+    ]
+   },
+   "up_trans_swim_1_1": {
+    "src": "swim_swim",
+    "count": 12,
+    "rot_seq": [
+     -90.0,
+     -85.91,
+     -81.82,
+     -77.73,
+     -73.64,
+     -69.55,
+     -65.45,
+     -61.36,
+     -57.27,
+     -53.18,
+     -49.09,
+     -45.0
+    ]
+   }
+  },
+  "prompt": "水平游泳复用 游泳.gif（头朝右）；斜向/上下循环按方向旋转（右上逆时针45°、右下顺时针45°、上逆时针90°、下顺时针90°）；*_trans_swim_* 转向衔接按来源方向→目标方向逐帧线性旋转（如 horizontal→up_diagonal 0→-45°、up→horizontal -90→0°），使拐弯开始接上原来的游动方向、结束对齐新的游动方向；踩水待机/shallow_treading/ crap 仍用 踩水.gif。"
+ },
+ "ladder_back_jump": {
+  "zh": "梯子/杆之间背面跳跃（背面抓梯→背面抓梯）",
+  "gif": "背面跳_抓梯.gif",
+  "src_anim": "anim_loco_new_anim.bytes",
+  "extra_src_anims": [
+   "anim_loco_firepole_anim.bytes",
+   "anim_loco_swim_anim.bytes"
+  ],
+  "vanilla": "anim_loco_new_kanim",
+  "pack": "extra4",
+  "fps": 30.0,
+  "root_motion": false,
+  "match_orig_frames": true,
+  "runtime_root_drive": true,
+  "clip_prefix": "whale_grip_",
+  "prefix_clips": [
+   "ladder_ladder_1_0",
+   "ladder_ladder_2_0",
+   "ladder_pole_1_0",
+   "ladder_pole_2_0",
+   "ladder_pole_0_1",
+   "ladder_pole_0_-1",
+   "pole_ladder_1_0",
+   "pole_ladder_2_0",
+   "pole_ladder_0_1",
+   "pole_ladder_0_-1",
+   "pole_pole_1_0",
+   "pole_pole_2_0"
+  ],
+  "clip_sequences": {
+   "ladder_ladder_1_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "ladder_ladder_2_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "ladder_pole_1_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "ladder_pole_2_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "ladder_pole_0_1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "ladder_pole_0_-1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "pole_ladder_1_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "pole_ladder_2_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "pole_ladder_0_1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "pole_ladder_0_-1": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "pole_pole_1_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "pole_pole_2_0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  "clips": [
+   "ladder_ladder_1_0",
+   "ladder_ladder_2_0",
+   "ladder_pole_1_0",
+   "ladder_pole_2_0",
+   "ladder_pole_0_1",
+   "ladder_pole_0_-1",
+   "pole_ladder_1_0",
+   "pole_ladder_2_0",
+   "pole_ladder_0_1",
+   "pole_ladder_0_-1",
+   "pole_pole_1_0",
+   "pole_pole_2_0"
+  ],
+  "mirror_frames": true,
+  "prompt": "复用背面爬梯帧（抓杆过渡_站到背爬.gif 的第 12~23 帧），逐帧做蓄力下压→蹬起上升→最高点收腿→下落→落地缓冲的垂直弹跳，合成 18 帧、640x360 纯白底 GIF《背面跳_抓梯.gif》。人物全程完全背面、双手抓梯/杆、头略侧；只做跳跃动作、人物保持在画面中心、不移动镜头、确保人物不超出画面。用于梯子/消防杆之间（含向上/下跳与横向跳跃）的非循环过渡，起点与终点均为背面抓握姿势；游戏内由运行时根位移驱动到目标格。"
+ }
+}

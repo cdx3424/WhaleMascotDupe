@@ -1,0 +1,17 @@
+# 本地构建/备份/预览等中间产物（体积很大，不入库）
+work/
+
+# 从游戏提取的原版参考素材（版权原因不入库；本地工具运行需要时自行准备）
+reference/
+
+# 成品 Mod 构建输出（发布时用 Release 附件或单独分发）
+mod/
+mod_src/**/bin/
+mod_src/**/obj/
+
+__pycache__/
+*.pyc
+*.bak_*
+*.user
+.DS_Store
+Thumbs.db
