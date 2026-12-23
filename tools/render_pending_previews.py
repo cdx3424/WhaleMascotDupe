@@ -76,7 +76,12 @@ def main():
     frame_cache = {}
 
     def kind_pack(kind):
-        return man[kind].get("preview_pack") or pack_map.get(kind, "skin_whale_" + kind)
+        pk = man[kind].get("preview_pack") or pack_map.get(kind, "skin_whale_" + kind)
+        # merge 之后 extra1/3/4 已并入 skin_whale_base，预览也要从合并包读取。
+        if not os.path.isdir(os.path.join(MOD, pk)) and pk != "skin_whale_base" \
+                and os.path.isdir(os.path.join(MOD, "skin_whale_base")):
+            return "skin_whale_base"
+        return pk
 
     def ensure_pack(pack):
         if pack not in regs:

@@ -328,12 +328,6 @@ namespace WhaleMascotDupe
                 // 直接全部挂到主控制器上，避免读档/切换动作后偶发丢包导致部分动作退回原版。
                 EnsureExtrasResident(root, nu);
             }
-            Debug.Log("[WHALE] apply controllers=" + ctrls.Length + " old=" + (old != null ? old.id : "null") + " nu=" + nu.id);
-            for (int i = 0; i < ctrls.Length; i++)
-            {
-                KAnimControllerBase c = ctrls[i];
-                if (c != null) Debug.Log("[WHALE] ctrl[" + i + "] go=" + c.gameObject.name + " parent=" + (c.transform.parent != null ? c.transform.parent.name : "null") + " cur=" + c.currentAnim + " files=" + c.AnimFiles.Length);
-            }
             assigned[key] = nu.id;
             SaveAssignments();
             Debug.Log("[WHALE] skin '" + nu.id + "' applied to " + key);
@@ -395,7 +389,7 @@ namespace WhaleMascotDupe
             List<KAnimFile> rem = null;
             foreach (var kv in s.extras)
             {
-                if (kv.Key == "extra1" || kv.Key == "extra3" || kv.Key == "extra4") continue; // 常驻包：含通用交互/移动/床铺/跳跃等，随皮肤常驻，不随单个工作动画结束而卸载
+                if (kv.Key == "extra1" || kv.Key == "extra3" || kv.Key == "extra4" || kv.Key == "extra5" || kv.Key == "extra6") continue; // 常驻包：含通用交互/移动/床铺/跳跃/多方向建造/远程拾取供应等，随皮肤常驻，不随单个工作动画结束而卸载
                 if (!VanillaMatches(kv.Key, vanillaName)) continue;
                 if (kv.Value != null && HasOverride(c, kv.Value))
                 {
@@ -529,6 +523,32 @@ namespace WhaleMascotDupe
                 if (n == "anim_react_fingerguns_kanim") return "whale_fingerguns_react";
             }
             return null;
+        }
+
+        // 路过“赞赏/鼓励”别人（WorkPasserbyAcknowledgement -> Emotes.ThumbsUp）：
+        // 原版播放 anim_react_thumbsup(_swim)_kanim 的 react clip，皮肤包里没有 react 会直接变回原版小人。
+        public static string GetAppreciationClip(KAnimControllerBase c)
+        {
+            List<string> names = GetOverrideNames(c);
+            for (int i = 0; i < names.Count; i++)
+            {
+                string n = names[i];
+                if (n == "anim_react_thumbsup_kanim") return "whale_thumbsup_react";
+                if (n == "anim_react_thumbsup_swim_kanim") return "whale_thumbsup_swim_react";
+            }
+            return null;
+        }
+
+        // 其它还没做专属素材的 react 类表情（唱歌/研究完成/震惊等）：只要当前激活的是 anim_react_* 原版文件，
+        // 就把 react 兜底到皮肤包的 idle_emote，避免任何表情播放时退回原版皮肤。
+        public static bool IsAnyReactionActive(KAnimControllerBase c)
+        {
+            List<string> names = GetOverrideNames(c);
+            for (int i = 0; i < names.Count; i++)
+            {
+                if (names[i] != null && names[i].StartsWith("anim_react_", StringComparison.OrdinalIgnoreCase)) return true;
+            }
+            return false;
         }
 
         // 起床伸懒腰表情：anim_react_morning_stretch_kanim 激活时把 react 指到鲸鱼伸懒腰 clip。
@@ -1093,11 +1113,22 @@ namespace WhaleMascotDupe
                     HashedString sdst = new HashedString("whale_stretch_react");
                     if (__instance.HasAnimation(sdst)) return sdst;
                 }
+                string ac = WhaleSkins.GetAppreciationClip(__instance);
+                if (ac != null)
+                {
+                    HashedString adst = new HashedString(ac);
+                    if (__instance.HasAnimation(adst)) return adst;
+                }
                 string gc = WhaleSkins.GetGreetingClip(__instance);
                 if (gc != null)
                 {
                     HashedString gdst = new HashedString(gc);
                     if (__instance.HasAnimation(gdst)) return gdst;
+                }
+                if (WhaleSkins.IsAnyReactionActive(__instance))
+                {
+                    HashedString idst = new HashedString("idle_emote");
+                    if (__instance.HasAnimation(idst)) return idst;
                 }
             }
             // 合并基础包里的埋地 clip 改名为 whale_bury_pre，埋地激活时把 working_pre 指过去
@@ -1509,4 +1540,165 @@ namespace WhaleMascotDupe
         }
     }
 
+    // 鲸鱼皮肤的新挖掘/收获动画自带蓝白小镐子，不再叠加原版通过 SnapOn 覆盖到 snapTo_rgtHand 的粉色手持工具。
+    // 挂点符号本身保留（仍显示空挂点），原版挖掘激光线可以继续追踪手部位置。
+    [HarmonyPatch(typeof(SnapOn), "DoAttachSnapOn")]
+    internal static class SkipVanillaHandToolPatch
+    {
+        static bool loggedSkip;
+        static bool Prefix(SnapOn __instance, SnapOn.SnapPoint point)
+        {
+            try
+            {
+                if (__instance == null || point == null) return true;
+                if (point.overrideSymbol != (HashedString)"snapTo_rgtHand") return true;
+                // 普通挖掘 dig、资深矿工 specialistdig、收获 harvest/tend、拾取/搬运 pickup/store、
+                // 建造 build 都隐藏原版工具（这些动作的自绘工具已经画在人物动画里）。
+                if (point.context != (HashedString)"dig" && point.context != (HashedString)"specialistdig"
+                    && point.context != (HashedString)"harvest" && point.context != (HashedString)"tend"
+                    && point.context != (HashedString)"pickup" && point.context != (HashedString)"store"
+                    && point.context != (HashedString)"build") return true;
+                KAnimControllerBase c = __instance.GetComponent<KAnimControllerBase>();
+                MinionIdentity id = WhaleSkins.OwnerOf(c);
+                if (id == null) return true;
+                string sid = WhaleSkins.GetAssignedId(id); if (sid == "vanilla") return true;
+                if (c != null) c.SetSymbolVisiblity(point.overrideSymbol, true);
+                if (!loggedSkip) { loggedSkip = true; Debug.Log("[WHALE] skip vanilla hand tool ctx=" + point.context); }
+                return false;
+            }
+            catch (Exception e) { Debug.LogWarning("[WHALE] skip hand tool err " + e.Message); return true; }
+        }
+    }
+
+    // 收获/照料与远程建造都复用 MultitoolController 的通用动作名；对 DeepSeek 皮肤分别改用
+    // 专属的挥镰刀收获动画与向前建造开枪动画。MultitoolController 在调用 GetAnimationStrings 前
+    // 已把 AnimEventHandler 上下文设成工作类型，这里据此区分。
+    [HarmonyPatch(typeof(MultitoolController), "GetAnimationStrings")]
+    internal static class CustomMultitoolAnimPatch
+    {
+        static bool loggedHarvest;
+        static bool loggedBuild;
+        static bool loggedPickup;
+        static bool loggedStore;
+        static string Dir5Base(Workable workable, WorkerBase worker, string prefix)
+        {
+            try
+            {
+                if (workable == null || worker == null) return prefix + "_fwd";
+                Vector3 target = workable.GetTargetPoint();
+                Vector3 source = worker.transform.GetPosition();
+                source.y += 0.7f;
+                Vector2 n = new Vector2(target.x - source.x, target.y - source.y);
+                if (n.sqrMagnitude < 1e-6f) return prefix + "_fwd";
+                n.Normalize();
+                float ang = Vector2.Angle(new Vector2(0f, -1f), n);
+                int idx = (int)(Mathf.Lerp(0f, 1f, ang / 180f) * 5f);
+                if (idx < 0) idx = 0; if (idx > 4) idx = 4;
+                switch (idx)
+                {
+                    case 0: return prefix + "_dn";
+                    case 1: return prefix + "_diag_dn";
+                    case 3: return prefix + "_diag_up";
+                    case 4: return prefix + "_up";
+                    default: return prefix + "_fwd";
+                }
+            }
+            catch { return prefix + "_fwd"; }
+        }
+        static string BuildBase(Workable workable, WorkerBase worker)
+        {
+            try
+            {
+                if (workable == null || worker == null) return "whale_build_fwd";
+                Vector3 target = workable.GetTargetPoint();
+                Vector3 source = worker.transform.GetPosition();
+                source.y += 0.7f;
+                Vector2 n = new Vector2(target.x - source.x, target.y - source.y);
+                if (n.sqrMagnitude < 1e-6f) return "whale_build_fwd";
+                n.Normalize();
+                float ang = Vector2.Angle(new Vector2(0f, -1f), n);
+                int idx = (int)(Mathf.Lerp(0f, 1f, ang / 180f) * 5f);
+                if (idx < 0) idx = 0; if (idx > 4) idx = 4;
+                switch (idx)
+                {
+                    case 0: return "whale_build_dn";
+                    case 1: return "whale_build_dn";
+                    case 3: return "whale_build_up";
+                    case 4: return "whale_build_up";
+                    default: return "whale_build_fwd";
+                }
+            }
+            catch { return "whale_build_fwd"; }
+        }
+        static void Postfix(Workable workable, WorkerBase worker, ref string[] __result)
+        {
+            try
+            {
+                if (worker == null || __result == null || __result.Length < 3) return;
+                AnimEventHandler eh = worker.GetComponent<AnimEventHandler>();
+                if (eh == null) return;
+                HashedString ctx = eh.GetContext();
+                bool isHarvest = ctx == (HashedString)"harvest" || ctx == (HashedString)"tend";
+                bool isBuild = ctx == (HashedString)"build";
+                bool isPickup = ctx == (HashedString)"pickup";
+                bool isStore = ctx == (HashedString)"store";
+                if (!isHarvest && !isBuild && !isPickup && !isStore) return;
+                KAnimControllerBase c = worker.GetComponent<KAnimControllerBase>();
+                MinionIdentity id = WhaleSkins.OwnerOf(c);
+                if (id == null || WhaleSkins.GetAssignedId(id) == "vanilla") return;
+                WhaleSkins.Skin sk = WhaleSkins.GetAssigned(id);
+                if (sk == null) return;
+                WhaleSkins.EnsureExtrasResident(c, sk);
+                string baseName;
+                if (isBuild) baseName = BuildBase(workable, worker);
+                else if (isHarvest) baseName = "whale_harvest";
+                else if (isPickup) baseName = Dir5Base(workable, worker, "whale_pickup");
+                else baseName = Dir5Base(workable, worker, "whale_store");
+                HashedString pre = (HashedString)(baseName + "_pre");
+                HashedString loop = (HashedString)(baseName + "_loop");
+                HashedString pst = (HashedString)(baseName + "_pst");
+                if (isPickup || isStore)
+                {
+                    // 兜底回退到同动作的向前方向，避免异常目标角度导致没有可用 clip 时退回原版。
+                    if (!c.HasAnimation(pre) || !c.HasAnimation(loop) || !c.HasAnimation(pst))
+                    {
+                        baseName = (isPickup ? "whale_pickup" : "whale_store") + "_fwd";
+                        pre = (HashedString)(baseName + "_pre");
+                        loop = (HashedString)(baseName + "_loop");
+                        pst = (HashedString)(baseName + "_pst");
+                    }
+                }
+                else if (isBuild && baseName != "whale_build_fwd"
+                    && (!c.HasAnimation(pre) || !c.HasAnimation(loop) || !c.HasAnimation(pst)))
+                {
+                    baseName = "whale_build_fwd";
+                    pre = (HashedString)(baseName + "_pre");
+                    loop = (HashedString)(baseName + "_loop");
+                    pst = (HashedString)(baseName + "_pst");
+                }
+                if (!c.HasAnimation(pre) || !c.HasAnimation(loop) || !c.HasAnimation(pst)) return;
+                __result = new string[3] { baseName + "_pre", baseName + "_loop", baseName + "_pst" };
+                if (isBuild)
+                {
+                    if (!loggedBuild) { loggedBuild = true; Debug.Log("[WHALE] build anim -> " + baseName + " ctx=" + ctx); }
+                }
+                else if (isHarvest)
+                {
+                    if (!loggedHarvest) { loggedHarvest = true; Debug.Log("[WHALE] harvest anim -> slash clips ctx=" + ctx); }
+                }
+                else if (isPickup)
+                {
+                    if (!loggedPickup) { loggedPickup = true; Debug.Log("[WHALE] pickup anim -> " + baseName + " ctx=" + ctx); }
+                }
+                else if (isStore)
+                {
+                    if (!loggedStore) { loggedStore = true; Debug.Log("[WHALE] store anim -> " + baseName + " ctx=" + ctx); }
+                }
+            }
+            catch (Exception e) { Debug.LogWarning("[WHALE] custom multitool anim err " + e.Message); }
+        }
+    }
+
+    // 注：原版挖掘/收获/建造等手持工具由 SnapOn 覆盖到角色的 snapTo_rgtHand 挂点符号上，
+    // 工具显示在人物前面依赖该挂点在动画元素列表里排在主体之前（见 tools/build_extra_packs.py）。
 }

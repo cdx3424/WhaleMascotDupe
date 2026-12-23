@@ -26,10 +26,10 @@ SKINS = {
         "extras": ["skin_whale_extra1", "skin_whale_extra3", "skin_whale_extra4"],
     },
     "claude": {
-        "sources": ["skin_claude_base", "skin_claude_extra3", "skin_claude_extra4"],
+        "sources": ["skin_claude_base", "skin_claude_extra1", "skin_claude_extra3", "skin_claude_extra4", "skin_claude_extra5", "skin_claude_extra6", "skin_claude_extra7"],
         "out": "skin_claude_base",
-        "size": (8192, 4096),
-        "extras": ["skin_claude_extra3", "skin_claude_extra4"],
+        "size": (8192, 8192),
+        "extras": ["skin_claude_extra1", "skin_claude_extra3", "skin_claude_extra4", "skin_claude_extra5", "skin_claude_extra6", "skin_claude_extra7"],
     },
 }
 
@@ -116,7 +116,11 @@ def merge_skin(skin, copy_to_mods=False, keep_sources_backup=True):
         AW, AH = atlas.size
         for sym in b.symbols:
             if sym.hash in sym_seen:
-                raise ValueError(f"duplicate symbol hash {sym.hash} in {pk}")
+                # 多个包都需要同一个挂点符号（如 snapTo_rgtHand）时复用已并入的符号，
+                # 动画 clip 元素按 hash 引用符号，不需要重复的图集帧。
+                if p.strings[sym.hash] != names[sym.hash]:
+                    raise ValueError(f"duplicate symbol hash {sym.hash} in {pk}")
+                continue
             sym_seen.add(sym.hash)
             nm = p.strings[sym.hash]
             names[sym.hash] = nm

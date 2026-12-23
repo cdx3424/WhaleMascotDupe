@@ -25,6 +25,7 @@ REPORT = os.path.join(GIF_DIR, "build_report.json")
 MAX_TEX = 4096
 SKIN_PREFIX = "skin_whale_"
 SYMBOL_PREFIX = "wa_"
+USE_FLOOR_FIX = True
 _ORIG_CACHE = {}
 _ROT_CACHE = {}
 _OVERLAY_CACHE = {}
@@ -33,6 +34,12 @@ _ANCHOR_CACHE = {}
 # 替换动画每帧只写了一个整张 GIF 的符号，会丢掉该挂点，导致 DigEffect 等连线被隐藏。
 ANCHOR_PACK_SYMBOLS = {
     "skin_whale_extra1": ("snapTo_rgtHand",),
+    # extra4/extra5 里的收获、远程建造动作也要挂点，否则 BuildEffect 激光束会因找不到
+    # snapTo_rgtHand 被 KBatchedAnimTracker 隐藏。
+    "skin_whale_extra4": ("snapTo_rgtHand",),
+    "skin_whale_extra5": ("snapTo_rgtHand",),
+    # extra6 的远程拾取/供应动画同样需要手部挂点，供原版 OreAbsorbId 吸取/投放连线追踪。
+    "skin_whale_extra6": ("snapTo_rgtHand",),
 }
 
 
@@ -218,11 +225,18 @@ def prepare_kind(kind, cfg):
     frames = []
     for i in range(im.n_frames):
         im.seek(i)
-        f = im.convert("RGB")
+        f = im.convert("RGBA")
         if f.size != (TW, TH):
             f = f.resize((TW, TH), Image.LANCZOS)
-        rgb, alpha = cut_fake_bg(np.array(f))
-        frames.append(Image.fromarray(np.dstack([rgb, alpha]), "RGBA"))
+        arr = np.array(f)
+        # 部分新素材是真正的透明底 GIF（alpha=0 占大部分像素）；旧素材是烘焙了棋盘格的假透明。
+        # 旧素材必须走 cut_fake_bg 从 RGB 里抠；真透明 GIF 直接沿用 alpha，否则会把透明索引的
+        # 黑色 RGB 当成实心背景保留下来，游戏里出现整块黑框。
+        if (arr[..., 3] < 128).mean() > 0.30:
+            frames.append(Image.fromarray(arr, "RGBA"))
+        else:
+            rgb, alpha = cut_fake_bg(arr[..., :3].copy())
+            frames.append(Image.fromarray(np.dstack([rgb, alpha]), "RGBA"))
     # 可选：把 GIF 人物本体左右镜像，使基础朝向与原版 clip 一致（向左由游戏运行时 FlipX 再镜像一次）
     if cfg.get("mirror_frames"):
         frames = [ImageOps.mirror(f) for f in frames]
@@ -249,7 +263,7 @@ def prepare_kind(kind, cfg):
         ys = np.where(np.array(f)[..., 3] > 8)[0]
         if len(ys):
             bottoms.append(int(ys.max()))
-    foot_py = max(bottoms) if bottoms else 341
+    foot_py = int(cfg["foot_py"]) if "foot_py" in cfg else (max(bottoms) if bottoms else 341)
     up = FLOOR_Y + (foot_py - 180.0) * 2.0 * SCALE
     ty = -up
 
@@ -267,6 +281,17 @@ def prepare_kind(kind, cfg):
     h_s = ch * 2.0 * SCALE
     bcx = dcx * 2.0 * SCALE
     bcy = -dcy * 2.0 * SCALE
+    # 可选：在 KAnim 几何层整体缩放人物（不增加贴图占用，也不会被 360 帧顶裁掉镐子）。
+    # 以脚底 foot_py 为锚点缩放，缩放后脚底位置保持与缩放前一致，再由 y_fix 统一对地。
+    size_scale = float(cfg.get("size_scale", 1.0))
+    if abs(size_scale - 1.0) > 1e-6:
+        py = (2 * y1 - 360) * SCALE
+        rfoot = (foot_py - y0) * 2.0 * SCALE - py
+        ty += (1.0 - size_scale) * rfoot
+        w_s *= size_scale
+        h_s *= size_scale
+        bcx *= size_scale
+        bcy *= size_scale
     orig = {}
     if cfg.get("root_motion") or cfg.get("match_orig_frames"):
         orig = load_orig(cfg["src_anim"])
@@ -280,9 +305,10 @@ def prepare_kind(kind, cfg):
         "cfg": cfg, "frames": n, "cell": [cw, ch], "tiles": tiles,
         "foot_py": foot_py, "ty": ty, "w_s": w_s, "h_s": h_s, "x_off": x_off,
         "bcx": bcx, "bcy": bcy, "clips": clip_names, "offsets": offsets,
+        "k": size_scale,
         "sym": SYMBOL_PREFIX + kind + "_901",
         "h_sym": sdbm_lower(SYMBOL_PREFIX + kind + "_901"),
-        "y_fix": float(FLOOR_FIX.get(kind, 0.0)),
+        "y_fix": float(cfg["y_fix"]) if "y_fix" in cfg else (float(FLOOR_FIX.get(kind, 0.0)) if USE_FLOOR_FIX else 0.0),
     }
 
 
@@ -310,7 +336,7 @@ def prepare_reuse(kind, cfg, base):
         "kind": kind, "zh": cfg.get("zh", kind), "gif": cfg["gif"], "cfg": cfg,
         "frames": 1, "clips": clips, "offsets": offsets, "rotations": rotations, "virtual": True,
         "reuse_from": base["kind"], "static_frame": frame,
-        "y_fix": float(FLOOR_FIX.get(kind, 0.0)),
+        "y_fix": float(cfg["y_fix"]) if "y_fix" in cfg else (float(FLOOR_FIX.get(kind, 0.0)) if USE_FLOOR_FIX else 0.0),
     })
     return item
 
@@ -483,7 +509,14 @@ def emit_pack(name, b, pack_map, tex_scale=1.0):
             pref = outer_it["cfg"].get("clip_prefix")
             orig_clip = opts.get("orig_clip")
             if not orig_clip:
-                orig_clip = cname[len(pref):] if (pref and cname.startswith(pref)) else cname
+                fam = outer_it["cfg"].get("anchor_family")
+                if fam:
+                    # 自定义命名的 clip（如 whale_build_fwd_loop）按后缀映射回原版
+                    # dig_* clip 取手部挂点位置。
+                    suffix = cname.rsplit("_", 1)[-1]
+                    orig_clip = fam + ("_" + suffix if suffix in ("pre", "loop", "pst") else "")
+                else:
+                    orig_clip = cname[len(pref):] if (pref and cname.startswith(pref)) else cname
             src_anim = outer_it["cfg"].get("src_anim") or it["cfg"].get("src_anim")
             anchor_frames = load_orig_anchors(src_anim, orig_clip, anchor_syms)
             if anchor_frames:
@@ -545,7 +578,18 @@ def emit_pack(name, b, pack_map, tex_scale=1.0):
                 bbox = [cx, cy, rw, rh]
             aout += struct.pack("<4f", *bbox)
             anchor_elems = anchor_res[j] if (anchor_res and j < len(anchor_res)) else []
+            # 挂点符号必须写在主体符号之前：KAnim 元素列表是从前往后（先写的画在最上层）。
+            # 原版 body 动画里 snapto_rgthand 排在 torso/arm 之前，所以挖掘枪/收获枪等
+            # 通过 SnapOn 覆盖到该挂点的手持工具才能显示在人物前面；写在最后会被人物整图盖住。
             aout += struct.pack("<i", 1 + len(extras) + len(anchor_elems))
+            for asym, amult, at in anchor_elems:
+                # 挂点符号只有 1 个 symbol frame，frame 固定写 0；变换沿用原版对应帧的手部位置
+                # 身体做了 size_scale 时，手部挂点相对角色原点同步缩放，保证激光起点仍跟着手。
+                ak = float(outer_it.get("k", 1.0))
+                aout += struct.pack("<iiii", asym, 0, 0, 0)
+                aout += struct.pack("<4f", *amult)
+                aout += struct.pack("<6f", at[0], at[3], at[1], at[4], at[2] * ak, at[5] * ak)
+                aout += struct.pack("<f", 0.0)
             aout += struct.pack("<iiii", it["h_sym"], fi, 0, 0)
             aout += struct.pack("<4f", 1.0, 1.0, 1.0, 1.0)
             # rots 存的是行主序 (m00, m01, m10, m11)；写盘是列主序 m00, m10, m01, m11
@@ -557,12 +601,6 @@ def emit_pack(name, b, pack_map, tex_scale=1.0):
                 aout += struct.pack("<4f", *oe.mult_alpha)
                 # parser 里 transform=(m00,m01,m02,m10,m11,m12)，写盘列主序为 m00,m10,m01,m11,m02,m12
                 aout += struct.pack("<6f", t[0], t[3], t[1], t[4], t[2], t[5])
-                aout += struct.pack("<f", 0.0)
-            for asym, amult, at in anchor_elems:
-                # 挂点符号只有 1 个 symbol frame，frame 固定写 0；变换沿用原版对应帧的手部位置
-                aout += struct.pack("<iiii", asym, 0, 0, 0)
-                aout += struct.pack("<4f", *amult)
-                aout += struct.pack("<6f", at[0], at[3], at[1], at[4], at[2], at[5])
                 aout += struct.pack("<f", 0.0)
     aout += struct.pack("<i", 0)
     aout += struct.pack("<i", len(b["kinds"]))
@@ -590,7 +628,11 @@ def main():
     ap.add_argument("--gif-dir", default=None, help="manifest 中 gif 相对路径的根目录（默认 work/gemini_gifs）")
     ap.add_argument("--skin-prefix", default="skin_whale_", help="输出包名前缀，默认 skin_whale_")
     ap.add_argument("--symbol-prefix", default="wa_", help="build 符号名前缀，默认 wa_")
+    ap.add_argument("--no-floor-fix", action="store_true", help="不套用鲸鱼专用的 FLOOR_FIX 逐动作脚底偏移（其它皮肤素材已统一基线时使用）")
     args = ap.parse_args()
+    global USE_FLOOR_FIX
+    if args.no_floor_fix:
+        USE_FLOOR_FIX = False
     if args.manifest:
         MANIFEST = os.path.abspath(args.manifest)
     if args.gif_dir:

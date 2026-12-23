@@ -51,8 +51,10 @@
    "ladder_dig_pst",
    "ladder_dig_loop"
   ],
-  "prompt": "再生成一个角色面向正前方，双手空手在身前反复向下挖掘的 GIF，不要出现任何工具、土块和场景道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面",
-  "mirror_frames": true
+  "prompt": "Q版蓝发鲸鱼女仆双手握着蓝白色小镐子，先高举过头顶蓄力，再用力向身前下方挥下挖地，弯腰前倾循环；纯白底固定正面机位，全身居中，无文字水印特效。",
+  "mirror_frames": true,
+  "size_scale": 1.18,
+  "y_fix": 8.174
  },
  "dig_up": {
   "zh": "向上挖掘",
@@ -67,7 +69,9 @@
    "ladder_dig_up_pst",
    "ladder_dig_up_loop"
   ],
-  "prompt": "再生成一个角色抬头，双手空手举过头顶向上反复挖掘的 GIF，不要出现任何工具、土块和场景道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+  "prompt": "Q版蓝发鲸鱼女仆屈膝抬头，双手握着蓝白色小镐子向头顶上方反复举高戳挖，一上一下循环；纯白底固定正面机位，全身居中。",
+  "size_scale": 1.36,
+  "y_fix": 64.318
  },
  "dig_dn": {
   "zh": "向下挖掘",
@@ -96,7 +100,9 @@
    "ladder_dig_diag_dn_pst",
    "ladder_dig_loop_diag_dn"
   ],
-  "prompt": "再生成一个角色低头，双手空手在脚边向下反复挖掘的 GIF，不要出现任何工具、土块和场景道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+  "prompt": "Q版蓝发鲸鱼女仆弯腰低头，双手握着蓝白色小镐子反复向脚前地面挖下循环；纯白底固定正面机位，全身居中。",
+  "size_scale": 1.02,
+  "y_fix": 7.984
  },
  "dig_diag_up": {
   "zh": "斜向上挖掘",
@@ -111,7 +117,9 @@
    "ladder_dig_diag_up_pst",
    "ladder_dig_loop_diag_up"
   ],
-  "prompt": "再生成一个角色半侧身，双手空手向斜上方反复挖掘的 GIF，不要出现任何工具、土块和场景道具，只要人物。人物在画面中心，只做动作，不移动。背景透明，不要移动镜头，确保人物不超出画面"
+  "prompt": "Q版蓝发鲸鱼女仆侧身面向右前方，双手握着蓝白色小镐子向右上方反复挥镐挖掘循环；纯白底固定机位，全身居中。",
+  "size_scale": 1.24,
+  "y_fix": 20.146
  },
  "eat": {
   "zh": "吃饭",
@@ -4646,5 +4654,302 @@
   ],
   "mirror_frames": true,
   "prompt": "复用背面爬梯帧（抓杆过渡_站到背爬.gif 的第 12~23 帧），逐帧做蓄力下压→蹬起上升→最高点收腿→下落→落地缓冲的垂直弹跳，合成 18 帧、640x360 纯白底 GIF《背面跳_抓梯.gif》。人物全程完全背面、双手抓梯/杆、头略侧；只做跳跃动作、人物保持在画面中心、不移动镜头、确保人物不超出画面。用于梯子/消防杆之间（含向上/下跳与横向跳跃）的非循环过渡，起点与终点均为背面抓握姿势；游戏内由运行时根位移驱动到目标格。"
+ },
+ "harvest": {
+  "zh": "收获",
+  "gif": "收获.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_harvest_pre",
+   "whale_harvest_loop",
+   "whale_harvest_pst"
+  ],
+  "prompt": "Q版蓝发鲸鱼女仆原地大幅轻快挥动蓝白小镰刀收割的循环动作，固定镜头白底，首尾衔接循环",
+  "pack": "extra4",
+  "fps": 16.0,
+  "foot_py": 333,
+  "size_scale": 1.174,
+  "y_fix": 46.87,
+  "anchor_family": "dig_fwd"
+ },
+ "build_fwd": {
+  "zh": "向前建造",
+  "gif": "建造_向前.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_build_fwd_pre",
+   "whale_build_fwd_loop",
+   "whale_build_fwd_pst"
+  ],
+  "prompt": "原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取Gemini生成的后半段15帧循环；向前已镜像朝右，斜上复用正上、斜下复用正下；去棋盘格透明底，脚底统一对齐",
+  "pack": "extra4",
+  "fps": 10.0,
+  "foot_py": 320,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_fwd"
+ },
+ "build_up": {
+  "zh": "向上建造",
+  "gif": "建造_向上.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_build_up_pre",
+   "whale_build_up_loop",
+   "whale_build_up_pst"
+  ],
+  "prompt": "原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取Gemini生成的后半段15帧循环；向前已镜像朝右，斜上复用正上、斜下复用正下；去棋盘格透明底，脚底统一对齐",
+  "pack": "extra5",
+  "fps": 10.0,
+  "foot_py": 320,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_up"
+ },
+ "build_dn": {
+  "zh": "向下建造",
+  "gif": "建造_向下.gif",
+  "clips": [
+   "whale_build_dn_pre",
+   "whale_build_dn_loop",
+   "whale_build_dn_pst"
+  ],
+  "prompt": "原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取Gemini生成的后半段15帧循环；向前已镜像朝右，斜上复用正上、斜下复用正下；去棋盘格透明底，脚底统一对齐",
+  "foot_py": 320,
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "pack": "extra5",
+  "fps": 10.0,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_dn"
+ },
+ "remote_pickup_fwd": {
+  "zh": "拾取向前",
+  "gif": "拾取_向前.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_pickup_fwd_pre",
+   "whale_pickup_fwd_loop",
+   "whale_pickup_fwd_pst"
+  ],
+  "prompt": "与建造共用同一套原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取后半段15帧循环；斜上复用正上、斜下复用正下；脚底统一对齐原版。",
+  "pack": "extra6",
+  "fps": 10.0,
+  "foot_py": 320,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_fwd"
+ },
+ "remote_pickup_diag_up": {
+  "zh": "拾取斜上",
+  "gif": "拾取_斜上.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_pickup_diag_up_pre",
+   "whale_pickup_diag_up_loop",
+   "whale_pickup_diag_up_pst"
+  ],
+  "prompt": "与建造共用同一套原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取后半段15帧循环；斜上复用正上、斜下复用正下；脚底统一对齐原版。",
+  "pack": "extra6",
+  "fps": 10.0,
+  "foot_py": 320,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_up"
+ },
+ "remote_pickup_up": {
+  "zh": "拾取向上",
+  "gif": "拾取_向上.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_pickup_up_pre",
+   "whale_pickup_up_loop",
+   "whale_pickup_up_pst"
+  ],
+  "prompt": "与建造共用同一套原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取后半段15帧循环；斜上复用正上、斜下复用正下；脚底统一对齐原版。",
+  "pack": "extra6",
+  "fps": 10.0,
+  "foot_py": 320,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_up"
+ },
+ "remote_pickup_diag_dn": {
+  "zh": "拾取斜下",
+  "gif": "拾取_斜下.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_pickup_diag_dn_pre",
+   "whale_pickup_diag_dn_loop",
+   "whale_pickup_diag_dn_pst"
+  ],
+  "prompt": "与建造共用同一套原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取后半段15帧循环；斜上复用正上、斜下复用正下；脚底统一对齐原版。",
+  "pack": "extra6",
+  "fps": 10.0,
+  "foot_py": 320,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_dn"
+ },
+ "remote_pickup_dn": {
+  "zh": "拾取向下",
+  "gif": "拾取_向下.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_pickup_dn_pre",
+   "whale_pickup_dn_loop",
+   "whale_pickup_dn_pst"
+  ],
+  "prompt": "与建造共用同一套原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取后半段15帧循环；斜上复用正上、斜下复用正下；脚底统一对齐原版。",
+  "pack": "extra6",
+  "fps": 10.0,
+  "foot_py": 320,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_dn"
+ },
+ "remote_store_fwd": {
+  "zh": "供应向前",
+  "gif": "供应_向前.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_store_fwd_pre",
+   "whale_store_fwd_loop",
+   "whale_store_fwd_pst"
+  ],
+  "prompt": "原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取Gemini生成的后半段15帧循环；向前已镜像朝右，斜上复用正上、斜下复用正下；去棋盘格透明底，脚底统一对齐",
+  "pack": "extra6",
+  "fps": 10.0,
+  "foot_py": 320,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_fwd"
+ },
+ "remote_store_diag_up": {
+  "zh": "供应斜上",
+  "gif": "供应_斜上.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_store_diag_up_pre",
+   "whale_store_diag_up_loop",
+   "whale_store_diag_up_pst"
+  ],
+  "prompt": "原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取Gemini生成的后半段15帧循环；向前已镜像朝右，斜上复用正上、斜下复用正下；去棋盘格透明底，脚底统一对齐",
+  "pack": "extra6",
+  "fps": 10.0,
+  "foot_py": 320,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_up"
+ },
+ "remote_store_up": {
+  "zh": "供应向上",
+  "gif": "供应_向上.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_store_up_pre",
+   "whale_store_up_loop",
+   "whale_store_up_pst"
+  ],
+  "prompt": "原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取Gemini生成的后半段15帧循环；向前已镜像朝右，斜上复用正上、斜下复用正下；去棋盘格透明底，脚底统一对齐",
+  "pack": "extra6",
+  "fps": 10.0,
+  "foot_py": 320,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_up"
+ },
+ "remote_store_diag_dn": {
+  "zh": "供应斜下",
+  "gif": "供应_斜下.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_store_diag_dn_pre",
+   "whale_store_diag_dn_loop",
+   "whale_store_diag_dn_pst"
+  ],
+  "prompt": "原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取Gemini生成的后半段15帧循环；向前已镜像朝右，斜上复用正上、斜下复用正下；去棋盘格透明底，脚底统一对齐",
+  "pack": "extra6",
+  "fps": 10.0,
+  "foot_py": 320,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_dn"
+ },
+ "remote_store_dn": {
+  "zh": "供应向下",
+  "gif": "供应_向下.gif",
+  "src_anim": "anim_construction_default_anim.bytes",
+  "vanilla": "anim_construction_default_kanim",
+  "clips": [
+   "whale_store_dn_pre",
+   "whale_store_dn_loop",
+   "whale_store_dn_pst"
+  ],
+  "prompt": "原始建造供应工具（绿色工具箱+红色漏斗）整帧GIF；取Gemini生成的后半段15帧循环；向前已镜像朝右，斜上复用正上、斜下复用正下；去棋盘格透明底，脚底统一对齐",
+  "pack": "extra6",
+  "fps": 10.0,
+  "foot_py": 320,
+  "size_scale": 1.142,
+  "y_fix": 31.41,
+  "anchor_family": "dig_dn"
+ },
+ "react_pip": {
+  "zh": "抱小动物",
+  "gif": "抱小动物.gif",
+  "src_anim": "anim_react_pip_anim.bytes",
+  "vanilla": "anim_react_pip_kanim",
+  "pack": "extra5",
+  "fps": 5.0,
+  "root_motion": false,
+  "match_orig_frames": false,
+  "clips": [
+   "hug_dupe_pre",
+   "hug_dupe_loop",
+   "hug_dupe_pst"
+  ],
+  "clip_sequences": {
+   "hug_dupe_pre": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "hug_dupe_loop": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "hug_dupe_pst": [
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "prompt": "Easy-Peasy 生成的鲸鱼女仆俯身拥抱小动物动画（不出现小动物，透明背景）；用于原版 Pip 拥抱反应 anim_react_pip_kanim",
+  "y_fix": -8.0
  }
 }

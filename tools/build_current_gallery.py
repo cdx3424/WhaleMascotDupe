@@ -29,6 +29,13 @@ CURRENT = [
     ]),
 ]
 
+BUILD_ITEMS = [
+    ("build_fwd", "向前建造 · whale_build_fwd_loop", "建造_向前.gif · extra4 · 30帧@10fps · 含 snapTo_rgtHand 手部挂点"),
+    ("build_up", "向上建造 · whale_build_up_loop", "建造_向上.gif（新素材）· extra5 · 30帧@10fps · 含 snapTo_rgtHand 手部挂点 · 斜上方向复用此动作"),
+    ("build_dn", "向下建造 · whale_build_dn_loop", "建造_向下.gif（新素材）· extra5 · 30帧@10fps · 含 snapTo_rgtHand 手部挂点 · 斜下方向复用此动作"),
+    ("harvest", "收获 · whale_harvest_loop", "收获.gif · extra4 · 30帧@16fps · 已补 snapTo_rgtHand 手部挂点并校准脚底"),
+]
+
 # 旧画廊已渲染过原版、但当前尚未接入鲸鱼皮肤的动作（按 cat 分组）
 SKIP_ORIG = {"anim_bury_dupe_anim", "anim_climb_slow_anim"}
 
@@ -52,6 +59,7 @@ CAT_TITLES = {
     "rest": "rest · 休息床睡觉",
     "sleep": "sleep · 床铺睡觉（上床 / 睡着 / 下床）",
     "tube": "tube · 进入运载管道",
+    "build": "build · 远程建造 / 收获（多方向）",
     "swim": "swim · 游泳 / 跳水入水 / 出水翻墙",
     "interact": "interact · 交互（机器 / 厕所 / 吃饭 / 跳舞 / 街机 / 地质调谐仪）",
 }
@@ -89,6 +97,7 @@ SWIM_CLIPS = [
 ]
 
 CAT_NOTES = {
+    "build": "远程建造按目标相对方向分组：正前用向前素材，斜上 / 正上统一复用正上素材，斜下 / 正下统一复用正下素材，运行时由 workable.GetTargetPoint() 算出的方向角自动切换；动作已补回 snapTo_rgtHand 手部挂点，游戏内 BuildEffect 激光连线可正常出现。正上 / 正下已换用最新下载素材并重新校准脚底落地；收获动作也已补挂点。本区直接渲染当前部署包中的循环帧，左侧为鲸鱼皮肤。",
     "swim": "新增 anim_loco_swim（全部 57 个 clip）鲸鱼游泳替换：踩水待机/浅水踩水用 踩水.gif；水平游泳用 游泳.gif，斜向/向上/向下的循环把 游泳.gif 按目标方向旋转（右上逆时针45°、右下顺时针45°、上逆时针90°、下顺时针90°）；转向衔接 *_trans_swim_* 则按“来源方向→目标方向”逐帧线性旋转，转弯开始接上原游向、结束对齐新游向；跳水入水/出水翻上地面/出管道落水复用 extra3 已有的侧面 翻越.gif 帧，水中上下梯子/消防杆复用 extra3 已有的 爬梯.gif 帧，并按原版各 clip 帧数重采样、写入原版逐帧 snapto_pivot 根位移。运行时通过 skin_anim_map.txt 的 extra4=anim_loco_swim_kanim 挂接。",
     "interact": "交互动作按用途拆分：吃饭=吃饭/坐着吃 GIF；一般工业机器操作=操作机器.gif（背身侧面）；跳舞=开心.gif；打游戏/街机=操作机器.gif；地质调谐仪=操作机器.gif 人物 + 逐帧保留原版烧杯/药剂/液滴道具；上厕所=上厕所.gif（正面，烘焙偏移到原点右侧）。各类 clip 在 extra1 里使用专属前缀，运行时由 Play 前缀按当前激活的原版交互动画文件重定向。",
     "loco": "原版 loco 只保存向右的动画 clip（x≥0），向左翻越/攀爬/跳下由游戏运行时对同一 clip 做 FlipX 镜像并同时取反根位移 x，因此下面每个鲸鱼 clip 同时覆盖左、右两个方向；向下/向上/跳跃的 clip（floor_floor_2_-1、climb_down_2_-1、floor_floor_2_1、floor_floor_1_-2、floor_floor_1_2、floor_floor_0_1、floor_floor_0_-1 等）均在 extra3 中。页面末尾的 loco_tube 为管道内移动，鲸鱼侧统一使用“进入运载管道.gif”的背面静态帧，保留原版逐 clip 帧数与脚下原点根位移，并按原版每帧躯干旋转矩阵旋转贴图，水平/斜向/向下管道中会随方向转动。每张鲸鱼卡已按原版整页的 clip 顺序拼接渲染。",
@@ -366,6 +375,13 @@ def add_section(cat, heading, items):
                 f'<div class="pane m"><img loading="lazy" class="m" src="../preview_current/ours/{html.escape(ours)}" alt=""><span class="tag mtag">鲸鱼皮肤</span></div>'
                 f'<div class="pane o"><img loading="lazy" class="o" src="{html.escape(van)}" alt=""><span class="tag otag">原版</span></div>'
                 f'</div><div class="t">{html.escape(title)}</div><div class="s">{html.escape(note)}</div></div>')
+        elif it[0] == "single":
+            _, ours, title, note = it
+            stat_real += 1
+            cards.append(
+                f'<div class="card single" data-cat="{html.escape(cat)}"><div class="pane single">'
+                f'<img loading="lazy" class="m" src="../preview_current/ours/{html.escape(ours)}" alt=""><span class="tag mtag">鲸鱼皮肤</span></div>'
+                f'<div class="t">{html.escape(title)}</div><div class="s">{html.escape(note)}</div></div>')
         else:
             _, van, title, note = it
             cards.append(
@@ -378,6 +394,9 @@ def add_section(cat, heading, items):
 for cat, heading, entries in CURRENT:
     items = [("ours",) + e for e in entries]
     add_section(cat, heading, items)
+
+build_items = [("single", f"build/{kind}.webp", title, note) for kind, title, note in BUILD_ITEMS]
+add_section("build", CAT_TITLES["build"], build_items)
 
 swim_items = []
 for clip, zh, note in SWIM_CLIPS:
@@ -462,15 +481,17 @@ h2{margin:24px 16px 8px;color:#8fd0ff;border-left:4px solid #3a8fd0;padding-left
 h2 .cnt{font-size:13px;color:#8a97a1}
 .grid{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px}
 .card{background:#282d33;border-radius:8px;padding:6px;width:436px}
+.card.single{width:436px}
 .pair{display:flex;gap:4px}
 .pane{position:relative;flex:1;min-width:0}
+.pane.single{width:100%}
 .pane img{width:100%;height:300px;object-fit:contain;background:#6e787d;border-radius:4px;display:block}
 .noimg{height:300px;border-radius:4px;background:#2f353b;border:1px dashed #55606a;display:flex;align-items:center;justify-content:center;text-align:center;color:#7f8b95;font-size:13px;line-height:1.6}
 .tag{position:absolute;left:4px;top:4px;font-size:11px;padding:0 5px;border-radius:3px;color:#fff}
 .mtag{background:#1c6fb0}.otag{background:#7a5a1a}
 .t{font-size:12px;margin-top:4px;word-break:break-all}
 .s{font-size:11px;color:#93a2ad}
-body.only-m .pane.o{display:none} body.only-o .pane.m{display:none}
+body.only-m .pane.o{display:none} body.only-o .pane.m{display:none} body.only-o .card.single{display:none}
 .note{padding:0 16px;color:#8a97a1;font-size:12px}
 .sect-note{margin:4px 16px 8px;color:#a9bac7;font-size:12px;line-height:1.7;background:#232a30;border-left:3px solid #4a8ab5;padding:6px 10px;border-radius:3px}
 </style></head><body>
@@ -480,7 +501,7 @@ body.only-m .pane.o{display:none} body.only-o .pane.m{display:none}
 <label class="v"><input type="radio" name="v" value="only-o">只看原版</label>
 </header>
 <nav>""" + "".join(nav) + """</nav>
-<p class="note">左 = 鲸鱼皮肤（蓝标），右 = 原版复制人（黄标）。前 5 类已接入当前皮肤；其余动作左侧先留空「待补」，右侧为原版参考。未列出的其余游戏动作当前仍走原版。<br>clip 命名：pre = 起手/前摇，pst = 收尾/后摇，loop = 循环。</p>
+<p class="note">左 = 鲸鱼皮肤（蓝标），右 = 原版复制人（黄标）。已接入的动作显示鲸鱼皮肤；未接入的动作左侧留空「待补」，右侧为原版参考；建造 / 收获区为单栏鲸鱼皮肤循环预览。未列出的其余游戏动作当前仍走原版。<br>clip 命名：pre = 起手/前摇，pst = 收尾/后摇，loop = 循环。</p>
 """
 stat_text = f"已接入 {stat_real}/{stat_cards} 段，待补 {stat_cards - stat_real} 段（共 {len(nav)} 个动作组）"
 script = f"""<script>
